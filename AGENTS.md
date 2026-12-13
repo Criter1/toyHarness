@@ -13,7 +13,7 @@
 - Record public user instructions, changes, checks and limitations in docs/session-log.md.
   This is a human-readable session log, not private chain-of-thought.
 - Read docs/design.md before implementing the harness. Tests should target behavioral contracts.
-- User authorized public GitHub publication on 2026-12-13 at Criter1/AStest.
+- User authorized public GitHub publication on 2026-12-13 at Criter1/toyHarness.
 - GitHub authentication uses the local GitHub CLI credential helper and OS keyring.
   Use normal `git add`, `git commit`, and `git push`; never print or embed tokens.
 
