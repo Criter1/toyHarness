@@ -81,8 +81,8 @@
     },
     "final_v2": {
       "first_sample": "2026-12-13T13:18:31.988798+00:00",
-      "last_sample": "2026-12-13T13:32:08.659538+00:00",
-      "samples": 14,
+      "last_sample": "2026-12-13T13:48:10.593276+00:00",
+      "samples": 30,
       "monitor_errors": [],
       "peak_kv_cache_usage_fraction": 0.21322889469103568,
       "peak_running_requests": 14.0,
@@ -107,13 +107,13 @@
       },
       "counter_deltas": {
         "num_preemptions_total": 0.0,
-        "prefix_cache_hits_total": 8152000.0,
-        "prefix_cache_queries_total": 9048341.0,
-        "spec_decode_num_draft_tokens_total": 312388.0,
-        "spec_decode_num_accepted_tokens_total": 203550.0
+        "prefix_cache_hits_total": 25843200.0,
+        "prefix_cache_queries_total": 27464428.0,
+        "spec_decode_num_draft_tokens_total": 527809.0,
+        "spec_decode_num_accepted_tokens_total": 350784.0
       },
-      "prefix_hit_ratio_observed_interval": 0.9009386361544066,
-      "mtp_acceptance_observed_interval": 0.6515935311215539
+      "prefix_hit_ratio_observed_interval": 0.9409698974979562,
+      "mtp_acceptance_observed_interval": 0.664604051844512
     }
   }
 }

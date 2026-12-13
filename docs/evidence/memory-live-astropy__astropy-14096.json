@@ -1,0 +1,268 @@
+{
+  "calls": [
+    {
+      "purpose": "compaction_model",
+      "seconds": 53.41570591181517,
+      "usage": {
+        "prompt_tokens": 107074,
+        "total_tokens": 109378,
+        "completion_tokens": 2304,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "multimodal_tokens": null
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "id": "chatcmpl-81e5f4db8b3459d3",
+        "object": "chat.completion",
+        "created": 1797169870,
+        "model": "Qwen/Qwen3.8-27B-FP8",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"objective\": \"Fix astropy SkyCoord subclass bug (issue: 'Subclassed SkyCoord gives misleading attribute access message') so that when a subclass property raises AttributeError internally (e.g. accessing missing self.random_attr), the resulting AttributeError message refers to the actually-missing attribute (random_attr) instead of misleadingly claiming the property (prop) does not exist. Target file: /testbed/astropy/coordinates/sky_coordinate.py, SkyCoord.__getattr__.\",\n  \"constraints\": [\n    \"Must preserve existing behavior: plain missing attr on SkyCoord raises AttributeError with message format '{cls} object has no attribute {attr}'; frame alias transforms (sc.fk5), frame attr delegation (sc.equinox/obstime), hasattr/getattr-with-default, transform lookup all unchanged.\",\n    \"Fix must make c.prop raise AttributeError whose message contains 'random_attr' (the missing inner attribute).\",\n    \"Python 3.9.20 CPython semantics: when a property (data descriptor) getter raises AttributeError, the attribute-access machinery swallows it and calls __getattr__ with the property name; if __getattr__ raises AttributeError, that error replaces the inner one. No way to suppress the fallback (only AttributeError subclasses also swallowed; raising non-AttributeError breaks semantics).\",\n    \"The inner error is cleared by CPython before the __getattr__ fallback call (sys.exc_info() is None), so the inner error must be remembered explicitly.\",\n    \"SkyCoord instances are UNHASHABLE (defines __eq__ without __hash__), so weakref.WeakKeyDictionary keyed by instance is NOT usable (TypeError: unhashable type).\",\n    \"Storing the remembered error in the instance __dict__ under key '_sky_coord_getattr_error' is UNSAFE: it collides with frame-attribute private storage keys ('_'+attr name) and clobbers real frame attribute values during __init__ (confirmed bug).\"\n  ],\n  \"completed_steps\": [\n    \"Reproduced the bug in /testbed: custom_coord prop accessing self.random_attr raised AttributeError claiming 'prop' missing.\",\n    \"Traced mechanism with minimal Python examples: inner __getattr__('random_attr') then outer __getattr__('prop'); confirmed CPython 3.9 swallows property-getter AttributeError and re-consults __getattr__ with the property name; direct type(obj).__getattribute__ does NOT consult __getattr__; hasattr/getattr-default do.\",\n    \"Read current SkyCoord.__getattr__ (lines ~869-899), __setattr__, __delattr__, __dir__, __repr__, __init__ in /testbed/astropy/coordinates/sky_coordinate.py; noted _sky_coord_frame guard and frame_transform_graph usage.\",\n    \"Implemented and then revised fix in __getattr__ Fail path: on Fail, walk type(self).__mro__ for attr in vars(klass); if found and a remembered AttributeError exists, re-raise it; otherwise build error and remember it, then raise.\",\n    \"First version stored remembered error in self.__dict__['_sky_coord_getattr_error'] — passed all functional edge-case tests but a collision test (frame attribute named sky_coord_getattr_error) revealed it clobbers the frame-attribute value during __init__ (transient __getattr__('_sky_coord_frame') failure during init overwrites the stored value).\",\n    \"Attempted module-level weakref.WeakKeyDictionary — failed: SkyCoord is unhashable (TypeError).\",\n    \"Checked baseframe.py: frame_attributes built by metaclass (lines ~222-282) by collecting Attribute instances from class namespace; frame attr private instance key is '_'+name; BaseCoordinateFrame.__getattr__ ends with return self.__getattribute__(attr).\",\n    \"Verified pre-existing (environmental) test failures are NOT caused by the patch (git stash confirmed): test_repr_altaz, test_no_data_nonscalar_frames, test_atciqz_aticq[pos0-t0] (leap-second auto-update / network disabled), test_spectral_quantity TestSpectralQuantity::test_ufuncs (unrelated ufunc warning).\"\n  ],\n  \"modified_files\": [\n    \"/testbed/astropy/coordinates/sky_coordinate.py (currently in a BROKEN intermediate state: Fail path references module-level _GETATTR_ERRORS but WeakKeyDictionary approach must be abandoned because SkyCoord is unhashable; also added 'import weakref' and module-level _GETATTR_ERRORS = weakref.WeakKeyDictionary() after __all__)\"\n  ],\n  \"important_findings\": [\n    \"Root cause: CPython treats AttributeError from a data-descriptor __get__ as 'not found' and calls __getattr__ with the descriptor's name; SkyCoord.__getattr__ then raises '...has no attribute prop', masking the correct inner '...has no attribute random_attr'.\",\n    \"Only viable mechanism to surface the inner name is to remember the error raised by the inner __getattr__ call and re-raise it from the outer call.\",\n    \"Memory storage options: instance __dict__ is UNSAFE (collides with '_'+frame_attr_name private storage, clobbers values during __init__); weakref.WeakKeyDictionary keyed by instance is UNSAFE (SkyCoord unhashable); remaining options: (a) instance __dict__ under a key that cannot be '_'+identifier (e.g. contains non-identifier char), (b) module-level dict keyed by id(self), (c) thread-local storage.\",\n    \"During SkyCoord.__init__, __getattr__ IS called transiently (e.g. for '_sky_coord_frame', 'frame', 'shape') before _sky_coord_frame is set when frame attributes are being set (via __setattr__ -> Attribute.__get__ -> getattr(instance,'shape',None)); any Fail-path side effect must be safe under these transient failures.\",\n    \"Nested properties (p1->p2->missing) work correctly only if the remembered error is NOT cleared after use (use .get semantics, not .pop), so the innermost failure's message wins.\"\n  ],\n  \"failed_attempts\": [\n    \"weakref.WeakKeyDictionary keyed by the SkyCoord instance: TypeError: unhashable type: 'SkyCoord'/'custom_coord' (SkyCoord defines __eq__ without __hash__).\",\n    \"Instance-dict key '_sky_coord_getattr_error': clobbers a frame attribute's private stored value during __init__ when a frame attribute is named 'sky_coord_getattr_error' (collision with '_'+name); a transient __getattr__ failure during init overwrote the value, making c.sky_coord_getattr_error return the remembered AttributeError instead of 5.\",\n    \"Patch-script anchor 'import warnings' matched twice (top-level and function-local at line 1868); fixed by anchoring 'import re'+'import warnings'.\"\n  ],\n  \"pending_tasks\": [\n    \"Rework the storage mechanism for the remembered error to avoid both the instance-dict frame-attribute key collision and the unhashable-instance problem. Preferred: store in instance __dict__ under a key that cannot equal '_'+<frame attribute name> (frame attr names are Python identifiers, so use a key containing a non-identifier character, e.g. 'sky_coord_getattr_error' with a marker, or '_sky_coord_getattr_error_' with a trailing char), OR a module-level dict keyed by id(self).\",\n    \"Re-verify with the collision test (frame attribute named sky_coord_getattr_error set on ICRS coord) that the value survives a failed lookup and is not clobbered during __init__.\",\n    \"Re-run full validation: original issue repro, edge cases (nested props, direct-raise prop, getattr/hasattr, copy/deepcopy/pickle, array coords), and the full astropy/coordinates/tests suite (deselecting the 4 known pre-existing environmental failures).\",\n    \"Decide whether to keep the 'import weakref' / _GETATTR_ERRORS module globals (remove if switching back to a safe instance-dict key).\"\n  ],\n  \"relevant_artifacts\": [\n    \"/testbed/astropy/coordinates/sky_coordinate.py — SkyCoord.__getattr__ (Fail path ~line 896-924), __setattr__ (~927), module header/imports (~1-34), __all__ (~34)\",\n    \"/testbed/astropy/coordinates/baseframe.py — frame_attributes metaclass collection (~222-282), BaseCoordinateFrame.__getattr__ (~1726-1767)\",\n    \"/testbed/astropy/coordinates/attributes.py — Attribute.__get__ (~111, does getattr(instance,'shape',None))\",\n    \"/testbed/astropy/coordinates/tests/test_sky_coord.py — existing tests incl. test_frame_attr_getattr, test_frame_attr_changes, test_deepcopy\",\n    \"Working git diff (broken intermediate state): adds 'import weakref', module-level _GETATTR_ERRORS = weakref.WeakKeyDictionary(), and MRO-walk + _GETATTR_ERRORS[self]=error in the __getattr__ Fail path\"\n  ],\n  \"loaded_skills\": [\n    \"CPython attribute-lookup / descriptor protocol semantics (data vs non-data descriptors, __getattr__ fallback, AttributeError-swallowing behavior on property __get__)\",\n    \"astropy SkyCoord/BaseCoordinateFrame internals (frame_transform_graph, frame_attributes, Attribute descriptors, _sky_coord_frame, ShapedLikeNDArray)\"\n  ],\n  \"verification_results\": [\n    \"Original issue repro (before fix): AttributeError '...has no attribute prop' — bug confirmed.\",\n    \"After first (instance-dict) fix: c.prop -> 'custom_coord' object has no attribute 'random_attr' (PASS); plain missing attr, fk5 transform, equinox/obstime, getattr/hasattr, is_transformable all unchanged (PASS); nested props, direct-raise prop, try/except-in-getter fallback, repeated failure, copy/deepcopy/pickle, repr, array coords all PASS.\",\n    \"Full astropy/coordinates/tests suite with first fix: 1525 passed, 67 skipped, 22 xfailed, 2 failed (both pre-existing environmental: leap-second network, spectral ufunc warning) — confirmed pre-existing via git stash.\",\n    \"test_sky_coord.py alone: 426 passed, 3 skipped, 1 xfailed (1 deselected environmental).\",\n    \"Collision test (frame attr named sky_coord_getattr_error): FAILED with instance-dict approach — value returned AttributeError instead of 5 (clobber bug).\",\n    \"WeakKeyDictionary approach: FAILED — TypeError: unhashable type: 'SkyCoord' on both repro and collision test.\"\n  ]\n}",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.25.1-tp4-d4a6ef9e",
+        "usage": {
+          "prompt_tokens": 107074,
+          "total_tokens": 109378,
+          "completion_tokens": 2304,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "multimodal_tokens": null
+          }
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null,
+        "metrics": {
+          "time_to_first_token_ms": 22849.60962459445,
+          "generation_time_ms": 30284.316805191338,
+          "queue_time_ms": 0.023937784135341644,
+          "mean_itl_ms": 13.149942164651037,
+          "tokens_per_second": 43.362125760546554
+        }
+      }
+    }
+  ],
+  "events": [
+    {
+      "type": "compaction_snapshot",
+      "epoch": 0,
+      "snapshot": "4ad82442c7f08570c1a6625cc0747fdc267038b19d69de889d1a555e73742a24",
+      "messages": 117,
+      "tokens_before": 104737
+    },
+    {
+      "type": "compaction_start",
+      "epoch": 0,
+      "snapshot": "4ad82442c7f08570c1a6625cc0747fdc267038b19d69de889d1a555e73742a24"
+    },
+    {
+      "type": "compaction_wait",
+      "epoch": 0,
+      "tokens_before": 104737
+    },
+    {
+      "type": "compaction_apply",
+      "epoch": 1,
+      "snapshot": "4ad82442c7f08570c1a6625cc0747fdc267038b19d69de889d1a555e73742a24",
+      "tokens_before": 104737,
+      "tokens_after": 9439,
+      "retained_messages": 13,
+      "replaced_messages": 117
+    }
+  ],
+  "compacted_messages": [
+    {
+      "role": "system",
+      "content": "You are a coding agent fixing a software issue in /testbed.\nUse the bash tool to inspect the repository, edit source files and run relevant tests.\nEach command starts in /testbed with the testbed conda environment activated.\nNetwork access is disabled. Do not install packages or alter the environment.\nMake a minimal source fix. Do not change tests or commit changes.\nFinish with a concise natural-language answer when your fix is ready.\n"
+    },
+    {
+      "role": "user",
+      "content": "Subclassed SkyCoord gives misleading attribute access message\nI'm trying to subclass `SkyCoord`, and add some custom properties. This all seems to be working fine, but when I have a custom property (`prop` below) that tries to access a non-existent attribute (`random_attr`) below, the error message is misleading because it says `prop` doesn't exist, where it should say `random_attr` doesn't exist.\r\n\r\n```python\r\nimport astropy.coordinates as coord\r\n\r\n\r\nclass custom_coord(coord.SkyCoord):\r\n    @property\r\n    def prop(self):\r\n        return self.random_attr\r\n\r\n\r\nc = custom_coord('00h42m30s', '+41d12m00s', frame='icrs')\r\nc.prop\r\n```\r\n\r\nraises\r\n```\r\nTraceback (most recent call last):\r\n  File \"test.py\", line 11, in <module>\r\n    c.prop\r\n  File \"/Users/dstansby/miniconda3/lib/python3.7/site-packages/astropy/coordinates/sky_coordinate.py\", line 600, in __getattr__\r\n    .format(self.__class__.__name__, attr))\r\nAttributeError: 'custom_coord' object has no attribute 'prop'\r\n```\n"
+    },
+    {
+      "role": "user",
+      "content": "[HARNESS AGENT MEMORY v1]\n{\"objective\":\"Fix astropy SkyCoord subclass bug (issue: 'Subclassed SkyCoord gives misleading attribute access message') so that when a subclass property raises AttributeError internally (e.g. accessing missing self.random_attr), the resulting AttributeError message refers to the actually-missing attribute (random_attr) instead of misleadingly claiming the property (prop) does not exist. Target file: /testbed/astropy/coordinates/sky_coordinate.py, SkyCoord.__getattr__.\",\"constraints\":[\"Must preserve existing behavior: plain missing attr on SkyCoord raises AttributeError with message format '{cls} object has no attribute {attr}'; frame alias transforms (sc.fk5), frame attr delegation (sc.equinox/obstime), hasattr/getattr-with-default, transform lookup all unchanged.\",\"Fix must make c.prop raise AttributeError whose message contains 'random_attr' (the missing inner attribute).\",\"Python 3.9.20 CPython semantics: when a property (data descriptor) getter raises AttributeError, the attribute-access machinery swallows it and calls __getattr__ with the property name; if __getattr__ raises AttributeError, that error replaces the inner one. No way to suppress the fallback (only AttributeError subclasses also swallowed; raising non-AttributeError breaks semantics).\",\"The inner error is cleared by CPython before the __getattr__ fallback call (sys.exc_info() is None), so the inner error must be remembered explicitly.\",\"SkyCoord instances are UNHASHABLE (defines __eq__ without __hash__), so weakref.WeakKeyDictionary keyed by instance is NOT usable (TypeError: unhashable type).\",\"Storing the remembered error in the instance __dict__ under key '_sky_coord_getattr_error' is UNSAFE: it collides with frame-attribute private storage keys ('_'+attr name) and clobbers real frame attribute values during __init__ (confirmed bug).\"],\"completed_steps\":[\"Reproduced the bug in /testbed: custom_coord prop accessing self.random_attr raised AttributeError claiming 'prop' missing.\",\"Traced mechanism with minimal Python examples: inner __getattr__('random_attr') then outer __getattr__('prop'); confirmed CPython 3.9 swallows property-getter AttributeError and re-consults __getattr__ with the property name; direct type(obj).__getattribute__ does NOT consult __getattr__; hasattr/getattr-default do.\",\"Read current SkyCoord.__getattr__ (lines ~869-899), __setattr__, __delattr__, __dir__, __repr__, __init__ in /testbed/astropy/coordinates/sky_coordinate.py; noted _sky_coord_frame guard and frame_transform_graph usage.\",\"Implemented and then revised fix in __getattr__ Fail path: on Fail, walk type(self).__mro__ for attr in vars(klass); if found and a remembered AttributeError exists, re-raise it; otherwise build error and remember it, then raise.\",\"First version stored remembered error in self.__dict__['_sky_coord_getattr_error'] — passed all functional edge-case tests but a collision test (frame attribute named sky_coord_getattr_error) revealed it clobbers the frame-attribute value during __init__ (transient __getattr__('_sky_coord_frame') failure during init overwrites the stored value).\",\"Attempted module-level weakref.WeakKeyDictionary — failed: SkyCoord is unhashable (TypeError).\",\"Checked baseframe.py: frame_attributes built by metaclass (lines ~222-282) by collecting Attribute instances from class namespace; frame attr private instance key is '_'+name; BaseCoordinateFrame.__getattr__ ends with return self.__getattribute__(attr).\",\"Verified pre-existing (environmental) test failures are NOT caused by the patch (git stash confirmed): test_repr_altaz, test_no_data_nonscalar_frames, test_atciqz_aticq[pos0-t0] (leap-second auto-update / network disabled), test_spectral_quantity TestSpectralQuantity::test_ufuncs (unrelated ufunc warning).\"],\"modified_files\":[\"/testbed/astropy/coordinates/sky_coordinate.py (currently in a BROKEN intermediate state: Fail path references module-level _GETATTR_ERRORS but WeakKeyDictionary approach must be abandoned because SkyCoord is unhashable; also added 'import weakref' and module-level _GETATTR_ERRORS = weakref.WeakKeyDictionary() after __all__)\"],\"important_findings\":[\"Root cause: CPython treats AttributeError from a data-descriptor __get__ as 'not found' and calls __getattr__ with the descriptor's name; SkyCoord.__getattr__ then raises '...has no attribute prop', masking the correct inner '...has no attribute random_attr'.\",\"Only viable mechanism to surface the inner name is to remember the error raised by the inner __getattr__ call and re-raise it from the outer call.\",\"Memory storage options: instance __dict__ is UNSAFE (collides with '_'+frame_attr_name private storage, clobbers values during __init__); weakref.WeakKeyDictionary keyed by instance is UNSAFE (SkyCoord unhashable); remaining options: (a) instance __dict__ under a key that cannot be '_'+identifier (e.g. contains non-identifier char), (b) module-level dict keyed by id(self), (c) thread-local storage.\",\"During SkyCoord.__init__, __getattr__ IS called transiently (e.g. for '_sky_coord_frame', 'frame', 'shape') before _sky_coord_frame is set when frame attributes are being set (via __setattr__ -> Attribute.__get__ -> getattr(instance,'shape',None)); any Fail-path side effect must be safe under these transient failures.\",\"Nested properties (p1->p2->missing) work correctly only if the remembered error is NOT cleared after use (use .get semantics, not .pop), so the innermost failure's message wins.\"],\"failed_attempts\":[\"weakref.WeakKeyDictionary keyed by the SkyCoord instance: TypeError: unhashable type: 'SkyCoord'/'custom_coord' (SkyCoord defines __eq__ without __hash__).\",\"Instance-dict key '_sky_coord_getattr_error': clobbers a frame attribute's private stored value during __init__ when a frame attribute is named 'sky_coord_getattr_error' (collision with '_'+name); a transient __getattr__ failure during init overwrote the value, making c.sky_coord_getattr_error return the remembered AttributeError instead of 5.\",\"Patch-script anchor 'import warnings' matched twice (top-level and function-local at line 1868); fixed by anchoring 'import re'+'import warnings'.\"],\"pending_tasks\":[\"Rework the storage mechanism for the remembered error to avoid both the instance-dict frame-attribute key collision and the unhashable-instance problem. Preferred: store in instance __dict__ under a key that cannot equal '_'+<frame attribute name> (frame attr names are Python identifiers, so use a key containing a non-identifier character, e.g. 'sky_coord_getattr_error' with a marker, or '_sky_coord_getattr_error_' with a trailing char), OR a module-level dict keyed by id(self).\",\"Re-verify with the collision test (frame attribute named sky_coord_getattr_error set on ICRS coord) that the value survives a failed lookup and is not clobbered during __init__.\",\"Re-run full validation: original issue repro, edge cases (nested props, direct-raise prop, getattr/hasattr, copy/deepcopy/pickle, array coords), and the full astropy/coordinates/tests suite (deselecting the 4 known pre-existing environmental failures).\",\"Decide whether to keep the 'import weakref' / _GETATTR_ERRORS module globals (remove if switching back to a safe instance-dict key).\"],\"relevant_artifacts\":[\"/testbed/astropy/coordinates/sky_coordinate.py — SkyCoord.__getattr__ (Fail path ~line 896-924), __setattr__ (~927), module header/imports (~1-34), __all__ (~34)\",\"/testbed/astropy/coordinates/baseframe.py — frame_attributes metaclass collection (~222-282), BaseCoordinateFrame.__getattr__ (~1726-1767)\",\"/testbed/astropy/coordinates/attributes.py — Attribute.__get__ (~111, does getattr(instance,'shape',None))\",\"/testbed/astropy/coordinates/tests/test_sky_coord.py — existing tests incl. test_frame_attr_getattr, test_frame_attr_changes, test_deepcopy\",\"Working git diff (broken intermediate state): adds 'import weakref', module-level _GETATTR_ERRORS = weakref.WeakKeyDictionary(), and MRO-walk + _GETATTR_ERRORS[self]=error in the __getattr__ Fail path\"],\"loaded_skills\":[],\"loaded_tools\":[\"bash\"],\"verification_results\":[\"Original issue repro (before fix): AttributeError '...has no attribute prop' — bug confirmed.\",\"After first (instance-dict) fix: c.prop -> 'custom_coord' object has no attribute 'random_attr' (PASS); plain missing attr, fk5 transform, equinox/obstime, getattr/hasattr, is_transformable all unchanged (PASS); nested props, direct-raise prop, try/except-in-getter fallback, repeated failure, copy/deepcopy/pickle, repr, array coords all PASS.\",\"Full astropy/coordinates/tests suite with first fix: 1525 passed, 67 skipped, 22 xfailed, 2 failed (both pre-existing environmental: leap-second network, spectral ufunc warning) — confirmed pre-existing via git stash.\",\"test_sky_coord.py alone: 426 passed, 3 skipped, 1 xfailed (1 deselected environmental).\",\"Collision test (frame attr named sky_coord_getattr_error): FAILED with instance-dict approach — value returned AttributeError instead of 5 (clobber bug).\",\"WeakKeyDictionary approach: FAILED — TypeError: unhashable type: 'SkyCoord' on both repro and collision test.\"]}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "refusal": null,
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "chatcmpl-tool-98b035e17af772b2",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": "{\"command\": \"cd /testbed && sed -n '255,300p' astropy/coordinates/baseframe.py\"}"
+          }
+        }
+      ],
+      "reasoning": "Let's look at the metaclass code (lines 268-282) and check how the frame attributes are collected — are names with a leading underscore included?\n"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "chatcmpl-tool-98b035e17af772b2",
+      "content": "{\"exit_code\": 0, \"output\": \"            default_diff,\\n            \\\"Default representation for differential data (e.g., velocity)\\\",\\n        )\\n        cls._create_readonly_property(\\n            \\\"frame_specific_representation_info\\\",\\n            copy.deepcopy(repr_info),\\n            \\\"Mapping for frame-specific component names\\\",\\n        )\\n\\n        # Set the frame attributes. We first construct the attributes from\\n        # superclasses, going in reverse order to keep insertion order,\\n        # and then add any attributes from the frame now being defined\\n        # (if any old definitions are overridden, this keeps the order).\\n        # Note that we cannot simply start with the inherited frame_attributes\\n        # since we could be a mixin between multiple coordinate frames.\\n        # TODO: Should this be made to use readonly_prop_factory as well or\\n        # would it be inconvenient for getting the frame_attributes from\\n        # classes?\\n        frame_attrs = {}\\n        for basecls in reversed(cls.__bases__):\\n            if issubclass(basecls, BaseCoordinateFrame):\\n                frame_attrs.update(basecls.frame_attributes)\\n\\n        for k, v in cls.__dict__.items():\\n            if isinstance(v, Attribute):\\n                frame_attrs[k] = v\\n\\n        cls.frame_attributes = frame_attrs\\n\\n        # Deal with setting the name of the frame:\\n        if not hasattr(cls, \\\"name\\\"):\\n            cls.name = cls.__name__.lower()\\n        elif BaseCoordinateFrame not in cls.__bases__ and cls.name in [\\n            getattr(base, \\\"name\\\", None) for base in cls.__bases__\\n        ]:\\n            # This may be a subclass of a subclass of BaseCoordinateFrame,\\n            # like ICRS(BaseRADecFrame). In this case, cls.name will have been\\n            # set by init_subclass\\n            cls.name = cls.__name__.lower()\\n\\n        # A cache that *must be unique to each frame class* - it is\\n        # insufficient to share them with superclasses, hence the need to put\\n        # them in the meta\\n        cls._frame_class_cache = {}\\n\\n        super().__init_subclass__(**kwargs)\\n\", \"seconds\": 0.3319229083135724}"
+    },
+    {
+      "role": "assistant",
+      "content": "The frame attributes collection includes any `Attribute` class entry — but with the `WeakKeyDictionary` approach no instance-dict writes happen, so clobbering is impossible. Let me re-run all validation:",
+      "refusal": null,
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "chatcmpl-tool-b74dbb950c0455ac",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": "{\"command\": \"cd /testbed && python -c \\\"\\nimport astropy.coordinates as coord\\n\\nclass custom_coord(coord.SkyCoord):\\n    @property\\n    def prop(self):\\n        return self.random_attr\\n\\nc = custom_coord('00h42m30s', '+41d12m00s', frame='icrs')\\ntry:\\n    c.prop\\nexcept AttributeError as e:\\n    print('1) issue repro ->', e)\\n    assert 'random_attr' in str(e) and 'prop' not in str(e)\\nprint('PASS')\\n\\\"\"}"
+          }
+        },
+        {
+          "id": "chatcmpl-tool-9591836f426964bb",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": "{\"command\": \"cd /testbed && python -c \\\"\\nfrom astropy.coordinates import SkyCoord, BaseCoordinateFrame, ICRS\\nfrom astropy.coordinates.attributes import Attribute\\nfrom astropy.coordinates import frame_transform_graph\\nimport astropy.units as u\\n\\nclass FakeFrame(BaseCoordinateFrame):\\n    sky_coord_getattr_error = Attribute(default=None)\\n\\ntransset = (ICRS, FakeFrame, lambda c, f: c)\\nframe_transform_graph.add_transform(*transset)\\ntry:\\n    c = SkyCoord(1 * u.deg, 2 * u.deg, frame='icrs', sky_coord_getattr_error=5)\\n    print('frame attr value:', c.sky_coord_getattr_error)\\n    assert c.sky_coord_getattr_error == 5\\n\\n    try:\\n        c.totally_missing\\n    except AttributeError as e:\\n        print('missing:', e)\\n\\n    # frame attr access must still work and value intact\\n    print('frame attr value after failed lookup:', c.sky_coord_getattr_error)\\n    assert c.sky_coord_getattr_error == 5\\n    print('OK - no clobbering, values intact')\\nfinally:\\n    frame_transform_graph.remove_transform(*transset)\\n\\\"\"}"
+          }
+        }
+      ],
+      "reasoning": "The frame attributes include all class-level `Attribute()` entries, including ones whose names start with an underscore (no filter). In other words, a frame attribute named `_sky_coord_getattr_error` would be stored on the SkyCoord instance's dict under `__sky_coord_getattr_error` (via `\"_\" + attr`). And a frame attribute named `sky_coord_getattr_error` would be stored under `_sky_coord_getattr_error`.\n\nWith my new WeakKeyDictionary approach, **no instance-dict writes are performed at all**, so no clobbering of frame attribute values can occur. The collision scenario I was worried about is completely resolved.\n\nBut wait — I need to double-check one more subtle point with the WeakKeyDictionary approach: during `__init__`, lookups of `_sky_coord_frame`/`frame`/`shape` (the transient ones I traced earlier) now save an error in `_GETATTR_ERRORS[self]` (harmless — the object is a valid weakref key). After init, when the user does `c.totally_missing`, it gets overwritten. No problem.\n\nAlso, regarding the earlier failing test (`frame attr value: AttributeError(...)`): with WeakKeyDictionary, `c.sky_coord_getattr_error` → `__getattr__` → frame attribute branch → `getattr(self.frame, attr)` or `getattr(self, '_sky_coord_getattr_error', None)` → instance dict → 5 (no longer overwritten!).\n\nAlright, let me re-run the following:\n1. Reproducing the issue,\n2. Frame attribute collision test,\n3. All edge cases,\n4. The entire coordinates test suite.\n"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "chatcmpl-tool-b74dbb950c0455ac",
+      "content": "{\"exit_code\": 1, \"output\": \"Traceback (most recent call last):\\n  File \\\"<string>\\\", line 11, in <module>\\n  File \\\"<string>\\\", line 7, in prop\\n  File \\\"/testbed/astropy/coordinates/sky_coordinate.py\\\", line 924, in __getattr__\\n    _GETATTR_ERRORS[self] = error\\n  File \\\"/opt/miniconda3/envs/testbed/lib/python3.9/weakref.py\\\", line 429, in __setitem__\\n    self.data[ref(key, self._remove)] = value\\nTypeError: unhashable type: 'custom_coord'\\n\", \"seconds\": 1.030477729626}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "chatcmpl-tool-9591836f426964bb",
+      "content": "{\"exit_code\": 1, \"output\": \"Traceback (most recent call last):\\n  File \\\"<string>\\\", line 13, in <module>\\n  File \\\"/testbed/astropy/coordinates/sky_coordinate.py\\\", line 358, in __init__\\n    setattr(self, attr, skycoord_kwargs[attr])\\n  File \\\"/testbed/astropy/coordinates/sky_coordinate.py\\\", line 946, in __setattr__\\n    frame_transform_graph.frame_attributes[attr].__get__(self)\\n  File \\\"/testbed/astropy/coordinates/attributes.py\\\", line 111, in __get__\\n    instance_shape = getattr(instance, \\\"shape\\\", None)\\n  File \\\"/testbed/astropy/coordinates/sky_coordinate.py\\\", line 393, in shape\\n    return self.frame.shape\\n  File \\\"/testbed/astropy/coordinates/sky_coordinate.py\\\", line 372, in frame\\n    return self._sky_coord_frame\\n  File \\\"/testbed/astropy/coordinates/sky_coordinate.py\\\", line 924, in __getattr__\\n    _GETATTR_ERRORS[self] = error\\n  File \\\"/opt/miniconda3/envs/testbed/lib/python3.9/weakref.py\\\", line 429, in __setitem__\\n    self.data[ref(key, self._remove)] = value\\nTypeError: unhashable type: 'SkyCoord'\\n\", \"seconds\": 1.0123024359345436}"
+    },
+    {
+      "role": "assistant",
+      "content": "`WeakKeyDictionary` requires hashable keys, and `SkyCoord` is not hashable. Let me revert to the instance dictionary approach, but first let me check how the frame attribute names are collected, and pick a key that can never collide:",
+      "refusal": null,
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "chatcmpl-tool-815db8996dedd013",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": "{\"command\": \"cd /testbed && git checkout astropy/coordinates/sky_coordinate.py && grep -n \\\"frame_attributes\\\" astropy/coordinates/baseframe.py | head && sed -n '/def _validate_frame_attribute_name/,+25p' astropy/coordinates/baseframe.py 2>/dev/null | head -30\"}"
+          }
+        }
+      ],
+      "reasoning": "Still getting the \"unhashable type\" error — my WeakKeyDictionary patch hasn't been applied?? The traceback points to line 924, `_GETATTR_ERRORS[self] = error`... no wait, it IS being applied (line 924 is the new code). The problem is: `WeakKeyDictionary.__setitem__` calls `ref(key, ...)` — `weakref.ref` on an unhashable object... no wait, `weakref.ref` doesn't require hashability! `ref(key, self._remove)` — the ref itself is used as the key of the internal `self.data` dict... the internal `self.data` is a plain dict keyed by the weakref object (which is hashable). Hmm, so why \"unhashable type: 'SkyCoord'\"?\n\nAh, wait. Got it — `WeakKeyDictionary.__setitem__`:\n\n```python\ndef __setitem__(self, key, value):\n    if _remove is None:\n        ...\n    self.data[ref(key, self._remove)] = value\n```\n\n`ref(key, ...)` — creating a weakref to SkyCoord... weakref.ref requires the object to support weak references (i.e., have `__weakref__`), not hashability. The error says \"unhashable type\" from the `self.data[...]` line?? `self.data` is a plain dict, keyed by `ref` objects — refs are hashable...\n\nHmm, wait, let me look at line 429 of weakref.py in the Python 3.9 source:\n\n```python\nclass WeakKeyDictionary(MutableMapping):\n    def __init__(self, dict=None):\n        self.data = {}\n        def remove(k, selfref=ref(self), ...):\n            ...\n        self._remove = remove\n    ...\n    def __setitem__(self, key, value):\n        if _remove is None:\n            import _thread\n            ...\n        self.data[ref(key, self._remove)] = value\n```\n\nHmm, `ref(key, self._remove)` — `weakref.ref.__init__`... doesn't hash the key. But — wait, the error trace: `File \".../weakref.py\", line 429, in __setitem__ self.data[ref(key, self._remove)] = value` → `TypeError: unhashable type: 'SkyCoord'`.\n\nSo, hashing SkyCoord is happening here. Why? Ah, wait. `weakref.ref`... no. Hmm, let me think. `self.data[ref_obj]` — hashing `ref_obj` is fine...\n\nHmm, actually — hold on. In Python 3.9, `weakref.ref.__eq__`/`__hash__` is... `weakref.ref` objects compare by referent and are hashable by the referent's hash!!! That's it! `weakref.ref` inherits `__hash__` from the referent: `ref.__hash__` is computed from the hash of the referent object (so that `ref(x) == ref(x)` implies equal hashes). So to hash a ref to an unhashable SkyCoord → `hash(skycoord)` → TypeError: unhashable. That's the reason.\n\nTherefore, `WeakKeyDictionary` fundamentally requires hashable keys. SkyCoord is unhashable (has `__eq__`, no `__hash__`).\n\nOK, so WeakKeyDictionary is ruled out. Back to the options:\n\n**Option A: instance's `__dict__` with a non-collidable key.**\n\nFrame attribute's private key: `\"_\" + name`, where name is a frame attribute name (a Python identifier — actually, is it required to be an identifier? A frame attribute is a class-level `Attribute()` object — its name is the class attribute name → must be a valid identifier).\n\nSo, a key that is NOT of the form `\"_\" + <identifier>` is safe. Examples: `\"_sky_coord_getattr_error__\"` (double trailing underscore) — can it be expressed as `\"_\" + name`? name = `sky_coord_getattr_error_` (trailing single underscore, a valid identifier) → `\"_\" + name` = `_sky_coord_getattr_error_` — this is different from my key (mine has a double trailing underscore: `_sky_coord_getattr_error__` = `\"_\" + \"sky_coord_getattr_error__\"` → name = `sky_coord_getattr_error__` — also a valid identifier!! Double trailing underscore is a valid identifier (dunder but valid). So it still collides. Argh.\n\nA key containing a character not allowed in identifiers: e.g., `\"sky_coord_getattr_error!\"`? Frame attribute names can't contain `!`. So `\"_\" + name` never contains `!`. A key like `\"_sky_coord_getattr_error!\"` is guaranteed safe. But it's ugly. Also `dir(c)` will display it (cosmetic issue).\n\nHmm, wait, is there any other mechanism that writes to the instance's `__dict__` under a user-controllable key? `__setattr__` → `super().__setattr__(attr, val)` for non-frame-attributes → the user can set any instance attribute. E.g., `c.foo = 3` → instance's dict `foo=3`. If I use a fixed private key, the user could set `c._sky_coord_getattr_error = 'something'` (via normal `__setattr__` — an attr starting with `_` → falls to the else branch → `super().__setattr__` → gets set!). Then a property failure → the outer call reads the saved value → `isinstance(str, AttributeError)` → False → falls through to the standard error. The isinstance guard protects us. ✓ (The read side is safe; and a user overwriting the saved error just causes a one-time fallback to the old message.)\n\n**Option B: a module-level plain dict keyed by `id(self)`.**\n\nCollision: id reuse after GC. Window: between an inner save and an outer read — synchronous, and the object is alive throughout (on the C stack, being executed). Can id be reused for a different object during that window? Only if this instance gets GC'd — impossible (it's alive). So in the actual use case (inner→outer sequence on the same object), it's safe. The stale value problem (entries from previous failures on other objects whose id got reused): entry for dead object X (id N) remains; new object Y gets id N; Y's property fails without an inner missing-attr → the outer call reads the stale value from X!! Hmm — to avoid this, store a tuple of (id, object-identity-check)... but I can't store the object itself (the leak is the problem) — well, actually I can: store weakref in the value: `{id(self): (weakref.ref(self), error)}`; on read, check `ref() is self`. Weakref of an unhashable object: `weakref.ref(self)` — is that OK? A plain `weakref.ref` doesn't require hashability (the ref is only used as a value, not as a key). ✓\n\nSo: `_GETATTR_ERRORS = {}` (module-level plain dict: id → (weakref, error)).\n- Save: `_GETATTR_ERRORS[id(self)] = (weakref.ref(self), error)` — hmm wait, but if the object is already dead... ref(self) is fine if self is alive.\n- Read: `entry = _GETATTR_ERRORS.get(id(self)); if entry is not None: ref, err = entry; if ref() is self and isinstance(err, AttributeError): raise err`\n- Cleanup: entries are only removed on read... a leak remains for objects that die without a second getattr. Memory: id→(weakref, error) per failed-lookup object. In long-running processes (e.g., an observatory pipeline creating thousands of coordinates, each probing a missing attr), unbounded leak = bad.\n\n  Add cleanup: on save, opportunistically prune dead entries? Iterate the dict and remove entries whose ref() is None — O(n) per failed lookup — also bad in the long term.\n\n  Compromise: cap the size, or only save when it's likely to be needed... hmm.\n\n**Option C: only save when likely to be needed.** The save only matters if this failed lookup happened inside a property/descriptor access. We can't know that directly... but: we can check `sys._getframe()` — hacky, slow, and not portable.\n\n**Option D: revisit instance dict key** (Option A), accepting a weird key. Honestly, astropy code is pragmatic; a key like `\"_sky_coord_getattr_error\"` had a realistic (though contrived) collision. What about a key that starts with an underscore AND is not of the form `_`+identifier... every `_X` where X is an identifier is exactly the frame-private form. So use a key that isn't a valid identifier at all: e.g., `\"__sky_coord_getattr_error__\"`? That's an identifier (a valid dunder-ish identifier) = `\"_\" + \"_sky_coord_getattr_error__\"` → name = `_sky_coord_getattr_error__` (a valid identifier starting with an underscore). Can a frame attribute be named `_sky_coord_getattr_error__`? It'd have to be declared as `_sky_coord_getattr_error__ = Attribute()` inside the frame class → name mangling applies to class-level `__x` names (two leading underscores, at most one trailing)... `_sky_coord_getattr_error__` — starts with a single underscore, ends with double underscore → no mangling (mangling requires two or more leading underscores). So, yes, technically it can be declared. But it's extremely contrived.\n\n  Hmm, wait, actually — can a frame attribute name even start with an underscore in the first place? Let me check how frame attributes are collected. If names starting with an underscore are excluded, keys of the form `__X` (X not starting with an underscore) become completely safe... let me check baseframe.\n\nActually, wait, let me reconsider — how do frame attributes get collected? Let me grep baseframe for how the `frame_attributes` dict is built.\n"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "chatcmpl-tool-815db8996dedd013",
+      "content": "{\"exit_code\": 0, \"output\": \"Updated 1 path from the index\\n222:    frame_attributes = {}\\n223:    # Default empty frame_attributes dict\\n268:        # Note that we cannot simply start with the inherited frame_attributes\\n271:        # would it be inconvenient for getting the frame_attributes from\\n276:                frame_attrs.update(basecls.frame_attributes)\\n282:        cls.frame_attributes = frame_attrs\\n754:        return {name: getattr(cls, name) for name in cls.frame_attributes}\\n763:            \\\" The fastest way to obtain the names is frame_attributes.keys()\\\"\\n955:        for attr in self.frame_attributes:\\n1463:            for frame_attr_name in self.frame_attributes:\\n\", \"seconds\": 0.3487656181678176}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "refusal": null,
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "chatcmpl-tool-8cd7195a0aa5b2f4",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": "{\"command\": \"cd /testbed && sed -n '2005,2040p' astropy/coordinates/baseframe.py\"}"
+          }
+        }
+      ],
+      "reasoning": "I reverted the file back to its original state. Let me look at how frame attributes are collected (baseframe.py, around lines 260-283). From what I saw earlier:\n\n```python\n        frame_attrs = {}\n        for basecls in reversed(cls.__bases__):\n            if issubclass(basecls, BaseCoordinateFrame):\n                frame_attrs.update(basecls.frame_attributes)\n\n        for k, v in cls.__dict__.items():\n            if isinstance(v, Attribute):\n                frame_attrs[k] = v\n\n        cls.frame_attributes = frame_attrs\n```\n\nWait, that was from the metaclass `__init_subclass__` or something... it includes every class-level `Attribute` under its exact name `k` — including names with a leading underscore (no filtering). But wait — what about `GenericFrame` and the `frame_attribute` descriptor mechanism (line 2020: `self.frame_attributes[name] = Attribute(default)` — is this the `frame_attribute()` function for dynamically adding frame attributes?). Let me look at lines 2010-2035.\n\nActually — hmm, wait. Line 2020 is inside a metaclass `__setitem__`-like method for the `frame_attributes` dict. Dynamic names can be arbitrary strings (not necessarily identifiers!). Let me verify.\n"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "chatcmpl-tool-8cd7195a0aa5b2f4",
+      "content": "{\"exit_code\": 0, \"output\": \"    attributes. Mostly useful as a utility for the high-level class to store\\n    intermediate frame attributes.\\n\\n    Parameters\\n    ----------\\n    frame_attrs : dict\\n        A dictionary of attributes to be used as the frame attributes for this\\n        frame.\\n    \\\"\\\"\\\"\\n\\n    name = None  # it's not a \\\"real\\\" frame so it doesn't have a name\\n\\n    def __init__(self, frame_attrs):\\n        self.frame_attributes = {}\\n        for name, default in frame_attrs.items():\\n            self.frame_attributes[name] = Attribute(default)\\n            setattr(self, \\\"_\\\" + name, default)\\n\\n        super().__init__(None)\\n\\n    def __getattr__(self, name):\\n        if \\\"_\\\" + name in self.__dict__:\\n            return getattr(self, \\\"_\\\" + name)\\n        else:\\n            raise AttributeError(f\\\"no {name}\\\")\\n\\n    def __setattr__(self, name, value):\\n        if name in self.frame_attributes:\\n            raise AttributeError(f\\\"can't set frame attribute '{name}'\\\")\\n        else:\\n            super().__setattr__(name, value)\\n\", \"seconds\": 0.3497115792706609}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "refusal": null,
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "chatcmpl-tool-94d7d1b34bbcb339",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": "{\"command\": \"cd /testbed && grep -rn \\\"GenericFrame(\\\" astropy/coordinates/*.py | grep -v \\\"class GenericFrame\\\" | head\"}"
+          }
+        }
+      ],
+      "reasoning": "This is `GenericFrame` (a frame for holding \"intermediate frame attributes\"). And crucially, its `__init__` executes `setattr(self, \"_\" + name, default)` — here `name` comes from an arbitrary dict that the caller specifies! So a frame attribute with an arbitrary name (arbitrary string!) can exist. For example `SkyCoord(..., frame=GenericFrame({...}))` — is this actually used? Is `GenericFrame` used in `transform_to` for merging extra attributes? Hmm, let me check where GenericFrame gets instantiated with user data… `frame_transform_graph` / `_make_transform_graph`… Is `GenericFrame` used in `SkyCoord.transform_to`'s `merge_attributes`? I don't think user-supplied names reach GenericFrame, but I can't be 100% sure.\n\nEither way: to make it bulletproof against instance dict key collisions, the key has to be impossible to express as `\"_\" + name` for any string `name` that can be a frame attribute name. If frame attribute names can be arbitrary strings, then `\"_\" + name` can be any string starting with `_`. So my key has to either not start with `_` or contain… no wait: any string starting with `_` can be expressed as `\"_\" + name`. So a safe key must not start with an underscore. A non-underscore-starting key in the instance dict, like `\"sky_coord_getattr_error\"`, could collide with a user-set instance attribute (`c.sky_coord_getattr_error = ...` — via `__setattr__` → non-frame-attribute → `super().__setattr__` → gets set on the instance dict!) — but in that case, the isinstance check protects the read side, and the user's write would just clear our saved error (a one-off message degradation, no crash).\n\nHmm, wait, actually, hold on. Let me reconsider. Let me compare the actual danger levels:\n\n1. **Read side** (MRO branch reads the saved value and raises it): protected by `isinstance(remembered, AttributeError)`. Any collision → falls back to the conventional standard message. No crash, no wrong exception type. Worst case is just a one-off misleading message, only in the contrived collision case.\n\n2. **Write side** (saving clobbers an existing instance dict entry): clobbers a legitimate value stored under that key. In the case of key `_sky_coord_getattr_error`, that's the private storage for the frame attribute `sky_coord_getattr_error` (value 5) — clobbering it → user data corruption (observed in the test above!). This is the real bug.\n\nSo the requirement: the key must not collide with the frame attribute's private storage `\"_\" + name`. If frame attribute names can be arbitrary strings (GenericFrame), then no key starting with `_` is fully safe. But honestly — are frame attribute names realistically arbitrary strings? For `BaseCoordinateFrame` subclasses: names are class attributes → identifiers. GenericFrame: `frame_attrs` dict from `SkyCoord`… let me check who constructs GenericFrame:\n"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "chatcmpl-tool-94d7d1b34bbcb339",
+      "content": "{\"exit_code\": 0, \"output\": \"astropy/coordinates/sky_coordinate.py:700:        generic_frame = GenericFrame(frame_kwargs)\\n\", \"seconds\": 0.3420590702444315}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "refusal": null,
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [
+        {
+          "id": "chatcmpl-tool-948ea25953e71a16",
+          "type": "function",
+          "function": {
+            "name": "bash",
+            "arguments": "{\"command\": \"cd /testbed && sed -n '660,720p' astropy/coordinates/sky_coordinate.py\"}"
+          }
+        }
+      ],
+      "reasoning": "Line 700 of \"sky_coordinate.py\", \"GenericFrame(frame_kwargs)\" — let's take a look at that context (it's inside the parsing of \"SkyCoord.__init__\" or \"transform_to\", the place where the frame is generated from the kwargs).\n"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "chatcmpl-tool-948ea25953e71a16",
+      "content": "{\"exit_code\": 0, \"output\": \"\\n        # Frame name (string) or frame class?  Coerce into an instance.\\n        try:\\n            frame = _get_frame_class(frame)()\\n        except Exception:\\n            pass\\n\\n        if isinstance(frame, SkyCoord):\\n            frame = frame.frame  # Change to underlying coord frame instance\\n\\n        if isinstance(frame, BaseCoordinateFrame):\\n            new_frame_cls = frame.__class__\\n            # Get frame attributes, allowing defaults to be overridden by\\n            # explicitly set attributes of the source if ``merge_attributes``.\\n            for attr in frame_transform_graph.frame_attributes:\\n                self_val = getattr(self, attr, None)\\n                frame_val = getattr(frame, attr, None)\\n                if frame_val is not None and not (\\n                    merge_attributes and frame.is_frame_attr_default(attr)\\n                ):\\n                    frame_kwargs[attr] = frame_val\\n                elif self_val is not None and not self.is_frame_attr_default(attr):\\n                    frame_kwargs[attr] = self_val\\n                elif frame_val is not None:\\n                    frame_kwargs[attr] = frame_val\\n        else:\\n            raise ValueError(\\n                \\\"Transform `frame` must be a frame name, class, or instance\\\"\\n            )\\n\\n        # Get the composite transform to the new frame\\n        trans = frame_transform_graph.get_transform(self.frame.__class__, new_frame_cls)\\n        if trans is None:\\n            raise ConvertError(\\n                f\\\"Cannot transform from {self.frame.__class__} to {new_frame_cls}\\\"\\n            )\\n\\n        # Make a generic frame which will accept all the frame kwargs that\\n        # are provided and allow for transforming through intermediate frames\\n        # which may require one or more of those kwargs.\\n        generic_frame = GenericFrame(frame_kwargs)\\n\\n        # Do the transformation, returning a coordinate frame of the desired\\n        # final type (not generic).\\n        new_coord = trans(self.frame, generic_frame)\\n\\n        # Finally make the new SkyCoord object from the `new_coord` and\\n        # remaining frame_kwargs that are not frame_attributes in `new_coord`.\\n        for attr in set(new_coord.frame_attributes) & set(frame_kwargs.keys()):\\n            frame_kwargs.pop(attr)\\n\\n        # Always remove the origin frame attribute, as that attribute only makes\\n        # sense with a SkyOffsetFrame (in which case it will be stored on the frame).\\n        # See gh-11277.\\n        # TODO: Should it be a property of the frame attribute that it can\\n        # or cannot be stored on a SkyCoord?\\n        frame_kwargs.pop(\\\"origin\\\", None)\\n\\n        return self.__class__(new_coord, **frame_kwargs)\\n\\n    def apply_space_motion(self, new_obstime=None, dt=None):\\n\", \"seconds\": 0.3554725656285882}"
+    }
+  ],
+  "snapshot_status": {
+    "task_id": "astropy__astropy-14096",
+    "status": "completed"
+  }
+}

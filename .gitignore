@@ -11,3 +11,4 @@ __pycache__/
 !/runs/.gitkeep
 
 /logs/
+/docs/session-log.md

@@ -1,0 +1,29 @@
+{
+  "checked_at": "2026-12-13T13:49:27.915811+00:00",
+  "host": "Oscar",
+  "task_image_instance": "django__django-14672",
+  "image_id": "sha256:3900bcfb498dc50546d1dfd866b9ad2d1929a2a90adb5d4f517be37d90cd3b95",
+  "source": "/home/benchmark/loola-goal-smoke/src/loola_agent/sandbox/docker.py",
+  "source_sha256": "bbe06b017beb733fdf904a644fea89862078e02e2feb66df4f7e52a2ae941be7",
+  "active_run_modified": false,
+  "inference_requests": 0,
+  "container_removed": true,
+  "checks": [
+    {
+      "pi_pipefail": false,
+      "same_as_legacy": true,
+      "executable": "/opt/miniconda3/envs/testbed/bin/python",
+      "prefix": "/opt/miniconda3/envs/testbed",
+      "dependency": "asgiref",
+      "dependency_file": "/opt/miniconda3/envs/testbed/lib/python3.8/site-packages/asgiref/__init__.py"
+    },
+    {
+      "pi_pipefail": true,
+      "same_as_legacy": true,
+      "executable": "/opt/miniconda3/envs/testbed/bin/python",
+      "prefix": "/opt/miniconda3/envs/testbed",
+      "dependency": "asgiref",
+      "dependency_file": "/opt/miniconda3/envs/testbed/lib/python3.8/site-packages/asgiref/__init__.py"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "selected": 16,
+  "completed": 16,
+  "statuses": {
+    "finished": 11,
+    "timeout": 5
+  },
+  "wall_seconds": 1804.799622877501,
+  "concurrency": 16,
+  "prompt_tokens": 27221939,
+  "completion_tokens": 527381,
+  "cached_tokens": 25782400,
+  "note": "16-task exploratory run; not a full SWE-bench Verified score. Empty patches are unresolved and normally have no per-instance test report; unexplained missing reports remain separate.",
+  "output_tokens_per_wall_second": 292.21027825746364,
+  "run_id": "20261213T131745Z-324900ba",
+  "seed": 42,
+  "quality": {
+    "resolved": 11,
+    "selected": 16,
+    "resolved_fraction_of_selected": 0.6875,
+    "reports_found": 14,
+    "empty_patch_ids": [
+      "django__django-11749",
+      "django__django-12193"
+    ],
+    "unexplained_missing_reports": [],
+    "resolved_ids": [
+      "django__django-11299",
+      "django__django-11551",
+      "django__django-12143",
+      "django__django-13012",
+      "django__django-14493",
+      "django__django-14631",
+      "django__django-14672",
+      "django__django-15916",
+      "pallets__flask-5014",
+      "pytest-dev__pytest-5262",
+      "sphinx-doc__sphinx-9281"
+    ],
+    "without_report": [
+      "django__django-11749",
+      "django__django-12193"
+    ]
+  },
+  "median_task_seconds": 1075.2462503802963,
+  "model_calls": 738,
+  "tool_errors": 181
+}

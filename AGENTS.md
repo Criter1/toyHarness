@@ -10,8 +10,8 @@
 - Never expose SWE-bench reference patches, test patches, grader lists or hints to the agent.
 - Execute benchmark shell commands in isolated task containers, never on the development host.
 - Do not fabricate benchmark results. Planned runs are not completed runs.
-- Record public user instructions, changes, checks and limitations in docs/session-log.md.
-  This is a human-readable session log, not private chain-of-thought.
+- Keep Codex/session history local; the user handles its submission separately.
+  Do not add or publish docs/session-log.md or raw Codex transcripts.
 - Read docs/design.md before implementing the harness. Tests should target behavioral contracts.
 - User authorized public GitHub publication on 2026-12-13 at Criter1/toyHarness.
 - GitHub authentication uses the local GitHub CLI credential helper and OS keyring.

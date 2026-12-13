@@ -205,3 +205,37 @@ prove that a no-tool response is a legitimate finish. Harness protocol validatio
 and bounded repair remain necessary. `required` uses mandatory tag sequences,
 but permanently forcing tools would also remove the agent's ordinary final-answer
 path. No parser/server patch or additional inference was performed here.
+
+## Headroom observed during the final 16-task workload
+
+A read-only sampler polled Prometheus and nvidia-smi approximately every60seconds.
+For final run `20261213T131745Z-324900ba`, the clean sampled window is
+**13:18:31–13:48:10 UTC, 30 samples** on2026-12-13. The subsequent standalone
+memory probe is excluded using an exclusive cutoff of13:48:59.052561UTC; the
+probe subprocess actually started at13:49:26.319655UTC, after main generation
+and grading completed at13:48:49.705994UTC.
+
+| Observed serving metric | Final workload window |
+| --- | --- |
+| Peak reported active KV usage | 21.3229% |
+| Peak sampled running requests | 14 |
+| Peak sampled waiting requests | 0 |
+| Preemptions in observed interval | 0 |
+| Maximum GPU memory used, each card | 43,631 MiB |
+| Minimum GPU memory free, each card | 1,838 MiB |
+| Prefix cache hits / queries in interval | 25,843,200 / 27,464,428 (94.10%) |
+| MTP accepted / draft tokens in interval | 350,784 / 527,809 (66.46%) |
+
+No monitor errors occurred. The sampled workload had ample active KV capacity;
+no serving queue/preemption/OOM evidence appeared. Sixty-second polling can miss
+brief peaks and does not establish256-request capacity. GPU memory was already
+reserved for the cache, so stable GPU allocation is expected while active block
+occupancy varies. Reusable prefix blocks persisted across harness restarts: this
+was a **warm-cache** run. Interval counters omit the first seconds before the
+first sample; the parent run's exact before/after metrics remain authoritative
+for run totals and performance attribution.
+
+Evidence: `deploy/oscar/results/seq256/full16-watch.jsonl`,
+`full16-watch-stages.json`, and `full16-watch-summary.json`. The raw stream also
+contains earlier aborted experiments and the later probe; only the `final_v2`
+summary window above is used for these figures.

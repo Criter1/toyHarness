@@ -1,0 +1,20 @@
+{
+  "boundary_utc": "2026-12-13T13:48:59.052561+00:00",
+  "started_at": "2026-12-13T13:49:26.319655+00:00",
+  "main_run": "/home/benchmark/loola-agent-next/runs/20261213T131745Z-324900ba",
+  "main_stage_at_start": "complete",
+  "main_timing_snapshot": {
+    "started_at": "2026-12-13T13:18:01.572304+00:00",
+    "status": "complete",
+    "generation_seconds": 1806.063457943499,
+    "grading_seconds": 41.2521152254194,
+    "total_seconds": 1848.133687486872,
+    "finished_at": "2026-12-13T13:48:49.705994+00:00"
+  },
+  "main_performance_sha256": "b3b4988fbad40dab4c3b3d18a06cc52e6afff64cb394dc6bae51ed6837f0a7e2",
+  "cpu_grading_concurrent_at_start": false,
+  "timeout_seconds": 300,
+  "exit_code": 0,
+  "ended_at": "2026-12-13T13:52:04.909135+00:00",
+  "wall_seconds": 158.58867772016674
+}

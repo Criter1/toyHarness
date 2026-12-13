@@ -1,0 +1,609 @@
+{
+  "mode": "live",
+  "model": "Qwen/Qwen3.8-27B-FP8",
+  "endpoint": "http://localhost:18000/v1",
+  "inference_executed": true,
+  "inference_requested": true,
+  "token_method": "server /tokenize",
+  "summary_settings": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "seed": 42,
+    "enable_thinking": false,
+    "schema_constrained": true,
+    "max_output_tokens": 4096,
+    "retries": 2
+  },
+  "rows": [
+    {
+      "task_id": "sympy__sympy-14248",
+      "context_window": 32768,
+      "input_budget": 28416,
+      "input_tokens": 123376,
+      "fifo_tokens": 27795,
+      "compaction_tokens_before_fallback": 6240,
+      "compaction_tokens": 6240,
+      "compaction_applied": true,
+      "fifo_input_reduction_fraction": 0.7747130722344702,
+      "compaction_input_reduction_fraction": 0.9494229023472961,
+      "summary_latency_seconds_shared_between_windows": 60.445881496183574,
+      "fifo_removed_turns": 50,
+      "compaction_fallback_turns": 0,
+      "fifo_retention": {
+        "retained": 4,
+        "total": 7,
+        "rate": 0.5714285714285714,
+        "facts": [
+          {
+            "id": "fact-1",
+            "category": "source_path",
+            "retained": true
+          },
+          {
+            "id": "fact-2",
+            "category": "source_path",
+            "retained": true
+          },
+          {
+            "id": "fact-3",
+            "category": "source_path",
+            "retained": true
+          },
+          {
+            "id": "fact-4",
+            "category": "failed_command",
+            "retained": false
+          },
+          {
+            "id": "fact-5",
+            "category": "failed_command",
+            "retained": false
+          },
+          {
+            "id": "fact-6",
+            "category": "failed_command",
+            "retained": true
+          },
+          {
+            "id": "fact-7",
+            "category": "observed_error",
+            "retained": false
+          }
+        ]
+      },
+      "compaction_retention": {
+        "retained": 3,
+        "total": 7,
+        "rate": 0.42857142857142855,
+        "facts": [
+          {
+            "id": "fact-1",
+            "category": "source_path",
+            "retained": true
+          },
+          {
+            "id": "fact-2",
+            "category": "source_path",
+            "retained": true
+          },
+          {
+            "id": "fact-3",
+            "category": "source_path",
+            "retained": true
+          },
+          {
+            "id": "fact-4",
+            "category": "failed_command",
+            "retained": false
+          },
+          {
+            "id": "fact-5",
+            "category": "failed_command",
+            "retained": false
+          },
+          {
+            "id": "fact-6",
+            "category": "failed_command",
+            "retained": false
+          },
+          {
+            "id": "fact-7",
+            "category": "observed_error",
+            "retained": false
+          }
+        ]
+      },
+      "compaction_seconds_shared_between_windows": 60.48750560730696,
+      "summary_completion_tokens_shared_between_windows": 2595
+    },
+    {
+      "task_id": "sympy__sympy-14248",
+      "context_window": 65536,
+      "input_budget": 61184,
+      "input_tokens": 123376,
+      "fifo_tokens": 60572,
+      "compaction_tokens_before_fallback": 6240,
+      "compaction_tokens": 6240,
+      "compaction_applied": true,
+      "fifo_input_reduction_fraction": 0.5090455193878874,
+      "compaction_input_reduction_fraction": 0.9494229023472961,
+      "summary_latency_seconds_shared_between_windows": 60.445881496183574,
+      "fifo_removed_turns": 30,
+      "compaction_fallback_turns": 0,
+      "fifo_retention": {
+        "retained": 6,
+        "total": 7,
+        "rate": 0.8571428571428571,
+        "facts": [
+          {
+            "id": "fact-1",
+            "category": "source_path",
+            "retained": true
+          },
+          {
+            "id": "fact-2",
+            "category": "source_path",
+            "retained": true
+          },
+          {
+            "id": "fact-3",
+            "category": "source_path",
+            "retained": true
+          },
+          {
+            "id": "fact-4",
+            "category": "failed_command",
+            "retained": false
+          },
+          {
+            "id": "fact-5",
+            "category": "failed_command",
+            "retained": true
+          },
+          {
+            "id": "fact-6",
+            "category": "failed_command",
+            "retained": true
+          },
+          {
+            "id": "fact-7",
+            "category": "observed_error",
+            "retained": true
+          }
+        ]
+      },
+      "compaction_retention": {
+        "retained": 3,
+        "total": 7,
+        "rate": 0.42857142857142855,
+        "facts": [
+          {
+            "id": "fact-1",
+            "category": "source_path",
+            "retained": true
+          },
+          {
+            "id": "fact-2",
+            "category": "source_path",
+            "retained": true
+          },
+          {
+            "id": "fact-3",
+            "category": "source_path",
+            "retained": true
+          },
+          {
+            "id": "fact-4",
+            "category": "failed_command",
+            "retained": false
+          },
+          {
+            "id": "fact-5",
+            "category": "failed_command",
+            "retained": false
+          },
+          {
+            "id": "fact-6",
+            "category": "failed_command",
+            "retained": false
+          },
+          {
+            "id": "fact-7",
+            "category": "observed_error",
+            "retained": false
+          }
+        ]
+      },
+      "compaction_seconds_shared_between_windows": 60.48750560730696,
+      "summary_completion_tokens_shared_between_windows": 2595
+    },
+    {
+      "task_id": "sphinx-doc__sphinx-7440",
+      "context_window": 32768,
+      "input_budget": 28416,
+      "input_tokens": 105317,
+      "fifo_tokens": 28205,
+      "compaction_tokens_before_fallback": 5774,
+      "compaction_tokens": 5774,
+      "compaction_applied": true,
+      "fifo_input_reduction_fraction": 0.7321894850783823,
+      "compaction_input_reduction_fraction": 0.9451750429655231,
+      "summary_latency_seconds_shared_between_windows": 39.31517537869513,
+      "fifo_removed_turns": 57,
+      "compaction_fallback_turns": 0,
+      "fifo_retention": {
+        "retained": 1,
+        "total": 6,
+        "rate": 0.16666666666666666,
+        "facts": [
+          {
+            "id": "fact-1",
+            "category": "source_path",
+            "retained": false
+          },
+          {
+            "id": "fact-2",
+            "category": "source_path",
+            "retained": false
+          },
+          {
+            "id": "fact-3",
+            "category": "source_path",
+            "retained": true
+          },
+          {
+            "id": "fact-4",
+            "category": "failed_command",
+            "retained": false
+          },
+          {
+            "id": "fact-5",
+            "category": "failed_command",
+            "retained": false
+          },
+          {
+            "id": "fact-6",
+            "category": "failed_command",
+            "retained": false
+          }
+        ]
+      },
+      "compaction_retention": {
+        "retained": 0,
+        "total": 6,
+        "rate": 0.0,
+        "facts": [
+          {
+            "id": "fact-1",
+            "category": "source_path",
+            "retained": false
+          },
+          {
+            "id": "fact-2",
+            "category": "source_path",
+            "retained": false
+          },
+          {
+            "id": "fact-3",
+            "category": "source_path",
+            "retained": false
+          },
+          {
+            "id": "fact-4",
+            "category": "failed_command",
+            "retained": false
+          },
+          {
+            "id": "fact-5",
+            "category": "failed_command",
+            "retained": false
+          },
+          {
+            "id": "fact-6",
+            "category": "failed_command",
+            "retained": false
+          }
+        ]
+      },
+      "compaction_seconds_shared_between_windows": 39.35656274110079,
+      "summary_completion_tokens_shared_between_windows": 1124
+    },
+    {
+      "task_id": "sphinx-doc__sphinx-7440",
+      "context_window": 65536,
+      "input_budget": 61184,
+      "input_tokens": 105317,
+      "fifo_tokens": 60165,
+      "compaction_tokens_before_fallback": 5774,
+      "compaction_tokens": 5774,
+      "compaction_applied": true,
+      "fifo_input_reduction_fraction": 0.4287247073122098,
+      "compaction_input_reduction_fraction": 0.9451750429655231,
+      "summary_latency_seconds_shared_between_windows": 39.31517537869513,
+      "fifo_removed_turns": 31,
+      "compaction_fallback_turns": 0,
+      "fifo_retention": {
+        "retained": 3,
+        "total": 6,
+        "rate": 0.5,
+        "facts": [
+          {
+            "id": "fact-1",
+            "category": "source_path",
+            "retained": false
+          },
+          {
+            "id": "fact-2",
+            "category": "source_path",
+            "retained": false
+          },
+          {
+            "id": "fact-3",
+            "category": "source_path",
+            "retained": true
+          },
+          {
+            "id": "fact-4",
+            "category": "failed_command",
+            "retained": false
+          },
+          {
+            "id": "fact-5",
+            "category": "failed_command",
+            "retained": true
+          },
+          {
+            "id": "fact-6",
+            "category": "failed_command",
+            "retained": true
+          }
+        ]
+      },
+      "compaction_retention": {
+        "retained": 0,
+        "total": 6,
+        "rate": 0.0,
+        "facts": [
+          {
+            "id": "fact-1",
+            "category": "source_path",
+            "retained": false
+          },
+          {
+            "id": "fact-2",
+            "category": "source_path",
+            "retained": false
+          },
+          {
+            "id": "fact-3",
+            "category": "source_path",
+            "retained": false
+          },
+          {
+            "id": "fact-4",
+            "category": "failed_command",
+            "retained": false
+          },
+          {
+            "id": "fact-5",
+            "category": "failed_command",
+            "retained": false
+          },
+          {
+            "id": "fact-6",
+            "category": "failed_command",
+            "retained": false
+          }
+        ]
+      },
+      "compaction_seconds_shared_between_windows": 39.35656274110079,
+      "summary_completion_tokens_shared_between_windows": 1124
+    },
+    {
+      "task_id": "astropy__astropy-14096",
+      "context_window": 32768,
+      "input_budget": 28416,
+      "input_tokens": 104737,
+      "fifo_tokens": 28022,
+      "compaction_tokens_before_fallback": 9439,
+      "compaction_tokens": 9439,
+      "compaction_applied": true,
+      "fifo_input_reduction_fraction": 0.7324536696678347,
+      "compaction_input_reduction_fraction": 0.9098790303331201,
+      "summary_latency_seconds_shared_between_windows": 53.41570591181517,
+      "fifo_removed_turns": 32,
+      "compaction_fallback_turns": 0,
+      "fifo_retention": {
+        "retained": 4,
+        "total": 6,
+        "rate": 0.6666666666666666,
+        "facts": [
+          {
+            "id": "fact-1",
+            "category": "source_path",
+            "retained": false
+          },
+          {
+            "id": "fact-2",
+            "category": "source_path",
+            "retained": true
+          },
+          {
+            "id": "fact-3",
+            "category": "source_path",
+            "retained": false
+          },
+          {
+            "id": "fact-4",
+            "category": "observed_error",
+            "retained": true
+          },
+          {
+            "id": "fact-5",
+            "category": "observed_error",
+            "retained": true
+          },
+          {
+            "id": "fact-6",
+            "category": "observed_error",
+            "retained": true
+          }
+        ]
+      },
+      "compaction_retention": {
+        "retained": 3,
+        "total": 6,
+        "rate": 0.5,
+        "facts": [
+          {
+            "id": "fact-1",
+            "category": "source_path",
+            "retained": false
+          },
+          {
+            "id": "fact-2",
+            "category": "source_path",
+            "retained": true
+          },
+          {
+            "id": "fact-3",
+            "category": "source_path",
+            "retained": false
+          },
+          {
+            "id": "fact-4",
+            "category": "observed_error",
+            "retained": false
+          },
+          {
+            "id": "fact-5",
+            "category": "observed_error",
+            "retained": true
+          },
+          {
+            "id": "fact-6",
+            "category": "observed_error",
+            "retained": true
+          }
+        ]
+      },
+      "compaction_seconds_shared_between_windows": 53.46097193285823,
+      "summary_completion_tokens_shared_between_windows": 2304
+    },
+    {
+      "task_id": "astropy__astropy-14096",
+      "context_window": 65536,
+      "input_budget": 61184,
+      "input_tokens": 104737,
+      "fifo_tokens": 60553,
+      "compaction_tokens_before_fallback": 9439,
+      "compaction_tokens": 9439,
+      "compaction_applied": true,
+      "fifo_input_reduction_fraction": 0.4218566504673611,
+      "compaction_input_reduction_fraction": 0.9098790303331201,
+      "summary_latency_seconds_shared_between_windows": 53.41570591181517,
+      "fifo_removed_turns": 17,
+      "compaction_fallback_turns": 0,
+      "fifo_retention": {
+        "retained": 4,
+        "total": 6,
+        "rate": 0.6666666666666666,
+        "facts": [
+          {
+            "id": "fact-1",
+            "category": "source_path",
+            "retained": false
+          },
+          {
+            "id": "fact-2",
+            "category": "source_path",
+            "retained": true
+          },
+          {
+            "id": "fact-3",
+            "category": "source_path",
+            "retained": false
+          },
+          {
+            "id": "fact-4",
+            "category": "observed_error",
+            "retained": true
+          },
+          {
+            "id": "fact-5",
+            "category": "observed_error",
+            "retained": true
+          },
+          {
+            "id": "fact-6",
+            "category": "observed_error",
+            "retained": true
+          }
+        ]
+      },
+      "compaction_retention": {
+        "retained": 3,
+        "total": 6,
+        "rate": 0.5,
+        "facts": [
+          {
+            "id": "fact-1",
+            "category": "source_path",
+            "retained": false
+          },
+          {
+            "id": "fact-2",
+            "category": "source_path",
+            "retained": true
+          },
+          {
+            "id": "fact-3",
+            "category": "source_path",
+            "retained": false
+          },
+          {
+            "id": "fact-4",
+            "category": "observed_error",
+            "retained": false
+          },
+          {
+            "id": "fact-5",
+            "category": "observed_error",
+            "retained": true
+          },
+          {
+            "id": "fact-6",
+            "category": "observed_error",
+            "retained": true
+          }
+        ]
+      },
+      "compaction_seconds_shared_between_windows": 53.46097193285823,
+      "summary_completion_tokens_shared_between_windows": 2304
+    }
+  ],
+  "snapshots": [
+    {
+      "task_id": "sympy__sympy-14248",
+      "status": "completed"
+    },
+    {
+      "task_id": "sphinx-doc__sphinx-7440",
+      "status": "completed"
+    },
+    {
+      "task_id": "astropy__astropy-14096",
+      "status": "completed"
+    }
+  ],
+  "timeout_seconds": 300.0,
+  "status": "completed",
+  "output_budget": {
+    "limit": 36864,
+    "reserve": 0,
+    "spent": 6023,
+    "pending": 0
+  },
+  "wall_seconds": 158.23653360176831
+}

@@ -1,0 +1,1191 @@
+{
+  "run": "20261213T131745Z-324900ba",
+  "actual_harness_pipefail": true,
+  "tasks_seen": 16,
+  "statuses": {
+    "finished": 11,
+    "timeout": 5
+  },
+  "totals": {
+    "model_calls": 738,
+    "tool_calls": 768,
+    "output_tokens": 527381,
+    "input_tokens": 27221939,
+    "cached_tokens": 25782400,
+    "model_seconds": 14315.691457928158,
+    "tool_response_bytes": 1150412,
+    "discovery_response_bytes": 643,
+    "discovery_model_output_tokens": 72,
+    "discovery_turns": 1,
+    "repeated_tool_requests": 18,
+    "repeated_failed_requests": 12,
+    "malformed_records": 0,
+    "child_patches_collected": 0,
+    "child_patch_apply_attempts": 0,
+    "child_patch_apply_successes": 0,
+    "test_pipelines_without_inline_pipefail": 133,
+    "zero_exit_with_failure_text": 10,
+    "maximum_request_output_tokens": 16384,
+    "maximum_request_input_tokens": 108585,
+    "requests_with_tool_protocol_errors": 0,
+    "accounted_output_tokens": 674837
+  },
+  "counts": {
+    "by_purpose_output": {
+      "agent": 527381
+    },
+    "by_purpose_calls": {
+      "agent": 738
+    },
+    "finish_reasons": {
+      "tool_calls": 723,
+      "stop": 11,
+      "length": 4
+    },
+    "tool_names": {
+      "bash": 615,
+      "read": 86,
+      "edit": 33,
+      "write": 32,
+      "load_tool": 1,
+      "invoke_tool": 1
+    },
+    "tool_errors": {
+      "tool_exit_error": 166,
+      "invalid_arguments": 6,
+      "edit_match_error": 4,
+      "finalization_deadline": 2,
+      "path_not_found": 1,
+      "tool_error": 1,
+      "tool_timeout": 1
+    },
+    "events": {
+      "initial_messages": 16,
+      "budget": 743,
+      "model_request": 743,
+      "model": 738,
+      "checkpoint_intent": 680,
+      "checkpoint_receipt": 680,
+      "tool": 768,
+      "checkpoint_rollback": 173,
+      "final_answer": 16,
+      "budget_final": 16,
+      "protocol_recovery": 4,
+      "model_retry": 4,
+      "budget_retry": 4,
+      "tool_loaded": 1
+    },
+    "child_statuses": {},
+    "repeated_tool_names": {
+      "read": 4,
+      "bash": 13,
+      "edit": 1
+    }
+  },
+  "tasks": [
+    {
+      "instance_id": "django__django-11299",
+      "status": "finished",
+      "attempt": "attempt-33e6ccfb",
+      "model_calls": 59,
+      "tool_calls": 59,
+      "output_tokens": 20701,
+      "input_tokens": 1409029,
+      "cached_tokens": 1318400,
+      "cache_usage_complete": true,
+      "model_seconds": 623.678905560635,
+      "tool_response_bytes": 69878,
+      "discovery_response_bytes": 0,
+      "discovery_model_output_tokens": 0,
+      "discovery_turns": 0,
+      "repeated_tool_requests": 1,
+      "repeated_failed_requests": 0,
+      "malformed_records": 0,
+      "partial_tail": false,
+      "child_patches_collected": 0,
+      "child_patch_apply_attempts": 0,
+      "child_patch_apply_successes": 0,
+      "test_pipelines_without_inline_pipefail": 14,
+      "zero_exit_with_failure_text": 0,
+      "maximum_request_output_tokens": 1881,
+      "maximum_request_input_tokens": 41919,
+      "requests_with_tool_protocol_errors": 0,
+      "last_finish_reason": "stop",
+      "last_response_content_chars": 2232,
+      "last_response_output_tokens": 933,
+      "final_answer_fallback": false,
+      "forced_finalization": false,
+      "accounted_output_tokens": 20701,
+      "by_purpose_output": {
+        "agent": 20701
+      },
+      "by_purpose_calls": {
+        "agent": 59
+      },
+      "finish_reasons": {
+        "tool_calls": 58,
+        "stop": 1
+      },
+      "tool_names": {
+        "bash": 50,
+        "read": 7,
+        "edit": 1,
+        "write": 1
+      },
+      "tool_errors": {
+        "tool_exit_error": 14
+      },
+      "events": {
+        "initial_messages": 1,
+        "budget": 59,
+        "model_request": 59,
+        "model": 59,
+        "checkpoint_intent": 52,
+        "checkpoint_receipt": 52,
+        "tool": 59,
+        "checkpoint_rollback": 14,
+        "final_answer": 1,
+        "budget_final": 1
+      },
+      "child_statuses": {},
+      "repeated_tool_names": {
+        "read": 1
+      }
+    },
+    {
+      "instance_id": "django__django-11551",
+      "status": "finished",
+      "attempt": "attempt-ae068322",
+      "model_calls": 32,
+      "tool_calls": 36,
+      "output_tokens": 34151,
+      "input_tokens": 1403604,
+      "cached_tokens": 1315200,
+      "cache_usage_complete": true,
+      "model_seconds": 980.4097088947892,
+      "tool_response_bytes": 75250,
+      "discovery_response_bytes": 0,
+      "discovery_model_output_tokens": 0,
+      "discovery_turns": 0,
+      "repeated_tool_requests": 1,
+      "repeated_failed_requests": 0,
+      "malformed_records": 0,
+      "partial_tail": false,
+      "child_patches_collected": 0,
+      "child_patch_apply_attempts": 0,
+      "child_patch_apply_successes": 0,
+      "test_pipelines_without_inline_pipefail": 9,
+      "zero_exit_with_failure_text": 2,
+      "maximum_request_output_tokens": 14027,
+      "maximum_request_input_tokens": 64055,
+      "requests_with_tool_protocol_errors": 0,
+      "last_finish_reason": "stop",
+      "last_response_content_chars": 1920,
+      "last_response_output_tokens": 1236,
+      "final_answer_fallback": false,
+      "forced_finalization": false,
+      "accounted_output_tokens": 34151,
+      "by_purpose_output": {
+        "agent": 34151
+      },
+      "by_purpose_calls": {
+        "agent": 32
+      },
+      "finish_reasons": {
+        "tool_calls": 31,
+        "stop": 1
+      },
+      "tool_names": {
+        "bash": 27,
+        "read": 7,
+        "edit": 1,
+        "write": 1
+      },
+      "tool_errors": {
+        "tool_exit_error": 11
+      },
+      "events": {
+        "initial_messages": 1,
+        "budget": 32,
+        "model_request": 32,
+        "model": 32,
+        "checkpoint_intent": 29,
+        "checkpoint_rollback": 11,
+        "checkpoint_receipt": 29,
+        "tool": 36,
+        "final_answer": 1,
+        "budget_final": 1
+      },
+      "child_statuses": {},
+      "repeated_tool_names": {
+        "read": 1
+      }
+    },
+    {
+      "instance_id": "django__django-11749",
+      "status": "timeout",
+      "attempt": "attempt-81d3f1e8",
+      "model_calls": 50,
+      "tool_calls": 51,
+      "output_tokens": 55313,
+      "input_tokens": 1604593,
+      "cached_tokens": 1513600,
+      "cache_usage_complete": true,
+      "model_seconds": 1508.355516385287,
+      "tool_response_bytes": 74868,
+      "discovery_response_bytes": 0,
+      "discovery_model_output_tokens": 0,
+      "discovery_turns": 0,
+      "repeated_tool_requests": 1,
+      "repeated_failed_requests": 1,
+      "malformed_records": 0,
+      "partial_tail": false,
+      "child_patches_collected": 0,
+      "child_patch_apply_attempts": 0,
+      "child_patch_apply_successes": 0,
+      "test_pipelines_without_inline_pipefail": 3,
+      "zero_exit_with_failure_text": 0,
+      "maximum_request_output_tokens": 16384,
+      "maximum_request_input_tokens": 80996,
+      "requests_with_tool_protocol_errors": 0,
+      "last_finish_reason": "tool_calls",
+      "last_response_content_chars": 0,
+      "last_response_output_tokens": 847,
+      "final_answer_fallback": true,
+      "forced_finalization": false,
+      "accounted_output_tokens": 88081,
+      "by_purpose_output": {
+        "agent": 55313
+      },
+      "by_purpose_calls": {
+        "agent": 50
+      },
+      "finish_reasons": {
+        "tool_calls": 49,
+        "length": 1
+      },
+      "tool_names": {
+        "bash": 43,
+        "read": 4,
+        "write": 4
+      },
+      "tool_errors": {
+        "tool_exit_error": 13
+      },
+      "events": {
+        "initial_messages": 1,
+        "budget": 51,
+        "model_request": 51,
+        "model": 50,
+        "checkpoint_intent": 47,
+        "checkpoint_receipt": 47,
+        "tool": 51,
+        "checkpoint_rollback": 13,
+        "protocol_recovery": 1,
+        "model_retry": 1,
+        "budget_retry": 1,
+        "final_answer": 1,
+        "budget_final": 1
+      },
+      "child_statuses": {},
+      "repeated_tool_names": {
+        "bash": 1
+      }
+    },
+    {
+      "instance_id": "django__django-12143",
+      "status": "timeout",
+      "attempt": "attempt-072d9a97",
+      "model_calls": 60,
+      "tool_calls": 58,
+      "output_tokens": 59722,
+      "input_tokens": 2680025,
+      "cached_tokens": 2576000,
+      "cache_usage_complete": true,
+      "model_seconds": 1482.8495587669313,
+      "tool_response_bytes": 64871,
+      "discovery_response_bytes": 643,
+      "discovery_model_output_tokens": 72,
+      "discovery_turns": 1,
+      "repeated_tool_requests": 2,
+      "repeated_failed_requests": 1,
+      "malformed_records": 0,
+      "partial_tail": false,
+      "child_patches_collected": 0,
+      "child_patch_apply_attempts": 0,
+      "child_patch_apply_successes": 0,
+      "test_pipelines_without_inline_pipefail": 10,
+      "zero_exit_with_failure_text": 0,
+      "maximum_request_output_tokens": 16384,
+      "maximum_request_input_tokens": 85687,
+      "requests_with_tool_protocol_errors": 0,
+      "last_finish_reason": "tool_calls",
+      "last_response_content_chars": 130,
+      "last_response_output_tokens": 564,
+      "final_answer_fallback": true,
+      "forced_finalization": true,
+      "accounted_output_tokens": 92490,
+      "by_purpose_output": {
+        "agent": 59722
+      },
+      "by_purpose_calls": {
+        "agent": 60
+      },
+      "finish_reasons": {
+        "tool_calls": 58,
+        "length": 2
+      },
+      "tool_names": {
+        "write": 9,
+        "load_tool": 1,
+        "bash": 36,
+        "read": 6,
+        "invoke_tool": 1,
+        "edit": 5
+      },
+      "tool_errors": {
+        "invalid_arguments": 2,
+        "tool_exit_error": 14,
+        "edit_match_error": 1,
+        "finalization_deadline": 1
+      },
+      "events": {
+        "initial_messages": 1,
+        "budget": 61,
+        "model_request": 61,
+        "model": 60,
+        "checkpoint_intent": 50,
+        "checkpoint_receipt": 50,
+        "tool": 58,
+        "tool_loaded": 1,
+        "checkpoint_rollback": 16,
+        "protocol_recovery": 2,
+        "model_retry": 1,
+        "budget_retry": 1,
+        "final_answer": 1,
+        "budget_final": 1
+      },
+      "child_statuses": {},
+      "repeated_tool_names": {
+        "edit": 1,
+        "bash": 1
+      }
+    },
+    {
+      "instance_id": "django__django-12193",
+      "status": "finished",
+      "attempt": "attempt-f5265626",
+      "model_calls": 1,
+      "tool_calls": 0,
+      "output_tokens": 3697,
+      "input_tokens": 2125,
+      "cached_tokens": 1600,
+      "cache_usage_complete": true,
+      "model_seconds": 50.73758437857032,
+      "tool_response_bytes": 0,
+      "discovery_response_bytes": 0,
+      "discovery_model_output_tokens": 0,
+      "discovery_turns": 0,
+      "repeated_tool_requests": 0,
+      "repeated_failed_requests": 0,
+      "malformed_records": 0,
+      "partial_tail": false,
+      "child_patches_collected": 0,
+      "child_patch_apply_attempts": 0,
+      "child_patch_apply_successes": 0,
+      "test_pipelines_without_inline_pipefail": 0,
+      "zero_exit_with_failure_text": 0,
+      "maximum_request_output_tokens": 3697,
+      "maximum_request_input_tokens": 2125,
+      "requests_with_tool_protocol_errors": 0,
+      "last_finish_reason": "stop",
+      "last_response_content_chars": 322,
+      "last_response_output_tokens": 3697,
+      "final_answer_fallback": false,
+      "forced_finalization": false,
+      "accounted_output_tokens": 3697,
+      "by_purpose_output": {
+        "agent": 3697
+      },
+      "by_purpose_calls": {
+        "agent": 1
+      },
+      "finish_reasons": {
+        "stop": 1
+      },
+      "tool_names": {},
+      "tool_errors": {},
+      "events": {
+        "initial_messages": 1,
+        "budget": 1,
+        "model_request": 1,
+        "model": 1,
+        "final_answer": 1,
+        "budget_final": 1
+      },
+      "child_statuses": {},
+      "repeated_tool_names": {}
+    },
+    {
+      "instance_id": "django__django-13012",
+      "status": "finished",
+      "attempt": "attempt-9985acea",
+      "model_calls": 47,
+      "tool_calls": 46,
+      "output_tokens": 13500,
+      "input_tokens": 901788,
+      "cached_tokens": 806400,
+      "cache_usage_complete": true,
+      "model_seconds": 400.00870656594634,
+      "tool_response_bytes": 59257,
+      "discovery_response_bytes": 0,
+      "discovery_model_output_tokens": 0,
+      "discovery_turns": 0,
+      "repeated_tool_requests": 3,
+      "repeated_failed_requests": 2,
+      "malformed_records": 0,
+      "partial_tail": false,
+      "child_patches_collected": 0,
+      "child_patch_apply_attempts": 0,
+      "child_patch_apply_successes": 0,
+      "test_pipelines_without_inline_pipefail": 11,
+      "zero_exit_with_failure_text": 0,
+      "maximum_request_output_tokens": 1902,
+      "maximum_request_input_tokens": 31789,
+      "requests_with_tool_protocol_errors": 0,
+      "last_finish_reason": "stop",
+      "last_response_content_chars": 2038,
+      "last_response_output_tokens": 876,
+      "final_answer_fallback": false,
+      "forced_finalization": false,
+      "accounted_output_tokens": 13500,
+      "by_purpose_output": {
+        "agent": 13500
+      },
+      "by_purpose_calls": {
+        "agent": 47
+      },
+      "finish_reasons": {
+        "tool_calls": 46,
+        "stop": 1
+      },
+      "tool_names": {
+        "bash": 36,
+        "read": 5,
+        "write": 2,
+        "edit": 3
+      },
+      "tool_errors": {
+        "tool_exit_error": 10
+      },
+      "events": {
+        "initial_messages": 1,
+        "budget": 47,
+        "model_request": 47,
+        "model": 47,
+        "checkpoint_intent": 41,
+        "checkpoint_receipt": 41,
+        "tool": 46,
+        "checkpoint_rollback": 10,
+        "final_answer": 1,
+        "budget_final": 1
+      },
+      "child_statuses": {},
+      "repeated_tool_names": {
+        "bash": 3
+      }
+    },
+    {
+      "instance_id": "django__django-14493",
+      "status": "finished",
+      "attempt": "attempt-e5295305",
+      "model_calls": 48,
+      "tool_calls": 48,
+      "output_tokens": 26088,
+      "input_tokens": 1321938,
+      "cached_tokens": 1230400,
+      "cache_usage_complete": true,
+      "model_seconds": 786.5841806828976,
+      "tool_response_bytes": 89414,
+      "discovery_response_bytes": 0,
+      "discovery_model_output_tokens": 0,
+      "discovery_turns": 0,
+      "repeated_tool_requests": 7,
+      "repeated_failed_requests": 6,
+      "malformed_records": 0,
+      "partial_tail": false,
+      "child_patches_collected": 0,
+      "child_patch_apply_attempts": 0,
+      "child_patch_apply_successes": 0,
+      "test_pipelines_without_inline_pipefail": 7,
+      "zero_exit_with_failure_text": 0,
+      "maximum_request_output_tokens": 5921,
+      "maximum_request_input_tokens": 59075,
+      "requests_with_tool_protocol_errors": 0,
+      "last_finish_reason": "stop",
+      "last_response_content_chars": 1677,
+      "last_response_output_tokens": 401,
+      "final_answer_fallback": false,
+      "forced_finalization": false,
+      "accounted_output_tokens": 26088,
+      "by_purpose_output": {
+        "agent": 26088
+      },
+      "by_purpose_calls": {
+        "agent": 48
+      },
+      "finish_reasons": {
+        "tool_calls": 47,
+        "stop": 1
+      },
+      "tool_names": {
+        "read": 8,
+        "edit": 9,
+        "bash": 27,
+        "write": 4
+      },
+      "tool_errors": {
+        "invalid_arguments": 3,
+        "tool_exit_error": 12,
+        "edit_match_error": 2
+      },
+      "events": {
+        "initial_messages": 1,
+        "budget": 48,
+        "model_request": 48,
+        "model": 48,
+        "tool": 48,
+        "checkpoint_intent": 40,
+        "checkpoint_receipt": 40,
+        "checkpoint_rollback": 14,
+        "final_answer": 1,
+        "budget_final": 1
+      },
+      "child_statuses": {},
+      "repeated_tool_names": {
+        "read": 2,
+        "bash": 5
+      }
+    },
+    {
+      "instance_id": "django__django-14631",
+      "status": "timeout",
+      "attempt": "attempt-3665d8b1",
+      "model_calls": 71,
+      "tool_calls": 71,
+      "output_tokens": 52843,
+      "input_tokens": 3995076,
+      "cached_tokens": 3833600,
+      "cache_usage_complete": true,
+      "model_seconds": 1331.9441243605688,
+      "tool_response_bytes": 154054,
+      "discovery_response_bytes": 0,
+      "discovery_model_output_tokens": 0,
+      "discovery_turns": 0,
+      "repeated_tool_requests": 0,
+      "repeated_failed_requests": 0,
+      "malformed_records": 0,
+      "partial_tail": false,
+      "child_patches_collected": 0,
+      "child_patch_apply_attempts": 0,
+      "child_patch_apply_successes": 0,
+      "test_pipelines_without_inline_pipefail": 16,
+      "zero_exit_with_failure_text": 1,
+      "maximum_request_output_tokens": 4905,
+      "maximum_request_input_tokens": 108585,
+      "requests_with_tool_protocol_errors": 0,
+      "last_finish_reason": "tool_calls",
+      "last_response_content_chars": 135,
+      "last_response_output_tokens": 586,
+      "final_answer_fallback": true,
+      "forced_finalization": true,
+      "accounted_output_tokens": 85611,
+      "by_purpose_output": {
+        "agent": 52843
+      },
+      "by_purpose_calls": {
+        "agent": 71
+      },
+      "finish_reasons": {
+        "tool_calls": 71
+      },
+      "tool_names": {
+        "bash": 49,
+        "read": 17,
+        "edit": 5
+      },
+      "tool_errors": {
+        "path_not_found": 1,
+        "tool_exit_error": 13
+      },
+      "events": {
+        "initial_messages": 1,
+        "budget": 72,
+        "model_request": 72,
+        "model": 71,
+        "checkpoint_intent": 54,
+        "checkpoint_receipt": 54,
+        "tool": 71,
+        "checkpoint_rollback": 13,
+        "model_retry": 1,
+        "budget_retry": 1,
+        "final_answer": 1,
+        "budget_final": 1
+      },
+      "child_statuses": {},
+      "repeated_tool_names": {}
+    },
+    {
+      "instance_id": "django__django-14672",
+      "status": "finished",
+      "attempt": "attempt-542906f9",
+      "model_calls": 27,
+      "tool_calls": 27,
+      "output_tokens": 5885,
+      "input_tokens": 298372,
+      "cached_tokens": 230400,
+      "cache_usage_complete": true,
+      "model_seconds": 158.65938754752278,
+      "tool_response_bytes": 25483,
+      "discovery_response_bytes": 0,
+      "discovery_model_output_tokens": 0,
+      "discovery_turns": 0,
+      "repeated_tool_requests": 0,
+      "repeated_failed_requests": 0,
+      "malformed_records": 0,
+      "partial_tail": false,
+      "child_patches_collected": 0,
+      "child_patch_apply_attempts": 0,
+      "child_patch_apply_successes": 0,
+      "test_pipelines_without_inline_pipefail": 10,
+      "zero_exit_with_failure_text": 0,
+      "maximum_request_output_tokens": 759,
+      "maximum_request_input_tokens": 16104,
+      "requests_with_tool_protocol_errors": 0,
+      "last_finish_reason": "stop",
+      "last_response_content_chars": 1779,
+      "last_response_output_tokens": 759,
+      "final_answer_fallback": false,
+      "forced_finalization": false,
+      "accounted_output_tokens": 5885,
+      "by_purpose_output": {
+        "agent": 5885
+      },
+      "by_purpose_calls": {
+        "agent": 27
+      },
+      "finish_reasons": {
+        "tool_calls": 26,
+        "stop": 1
+      },
+      "tool_names": {
+        "read": 2,
+        "bash": 20,
+        "edit": 1,
+        "write": 4
+      },
+      "tool_errors": {
+        "invalid_arguments": 1,
+        "tool_exit_error": 5
+      },
+      "events": {
+        "initial_messages": 1,
+        "budget": 27,
+        "model_request": 27,
+        "model": 27,
+        "tool": 27,
+        "checkpoint_intent": 25,
+        "checkpoint_rollback": 5,
+        "checkpoint_receipt": 25,
+        "final_answer": 1,
+        "budget_final": 1
+      },
+      "child_statuses": {},
+      "repeated_tool_names": {}
+    },
+    {
+      "instance_id": "django__django-15916",
+      "status": "finished",
+      "attempt": "attempt-754c9403",
+      "model_calls": 58,
+      "tool_calls": 62,
+      "output_tokens": 38252,
+      "input_tokens": 2446860,
+      "cached_tokens": 2363200,
+      "cache_usage_complete": true,
+      "model_seconds": 1074.5184298101813,
+      "tool_response_bytes": 83050,
+      "discovery_response_bytes": 0,
+      "discovery_model_output_tokens": 0,
+      "discovery_turns": 0,
+      "repeated_tool_requests": 2,
+      "repeated_failed_requests": 1,
+      "malformed_records": 0,
+      "partial_tail": false,
+      "child_patches_collected": 0,
+      "child_patch_apply_attempts": 0,
+      "child_patch_apply_successes": 0,
+      "test_pipelines_without_inline_pipefail": 15,
+      "zero_exit_with_failure_text": 4,
+      "maximum_request_output_tokens": 4928,
+      "maximum_request_input_tokens": 64042,
+      "requests_with_tool_protocol_errors": 0,
+      "last_finish_reason": "stop",
+      "last_response_content_chars": 1803,
+      "last_response_output_tokens": 701,
+      "final_answer_fallback": false,
+      "forced_finalization": false,
+      "accounted_output_tokens": 38252,
+      "by_purpose_output": {
+        "agent": 38252
+      },
+      "by_purpose_calls": {
+        "agent": 58
+      },
+      "finish_reasons": {
+        "tool_calls": 57,
+        "stop": 1
+      },
+      "tool_names": {
+        "bash": 54,
+        "read": 4,
+        "edit": 2,
+        "write": 2
+      },
+      "tool_errors": {
+        "tool_exit_error": 14,
+        "edit_match_error": 1,
+        "tool_error": 1
+      },
+      "events": {
+        "initial_messages": 1,
+        "budget": 58,
+        "model_request": 58,
+        "model": 58,
+        "checkpoint_intent": 58,
+        "checkpoint_receipt": 58,
+        "tool": 62,
+        "checkpoint_rollback": 15,
+        "final_answer": 1,
+        "budget_final": 1
+      },
+      "child_statuses": {},
+      "repeated_tool_names": {
+        "bash": 2
+      }
+    },
+    {
+      "instance_id": "pallets__flask-5014",
+      "status": "finished",
+      "attempt": "attempt-2355b670",
+      "model_calls": 28,
+      "tool_calls": 32,
+      "output_tokens": 26743,
+      "input_tokens": 690989,
+      "cached_tokens": 636800,
+      "cache_usage_complete": true,
+      "model_seconds": 755.1414129370824,
+      "tool_response_bytes": 47321,
+      "discovery_response_bytes": 0,
+      "discovery_model_output_tokens": 0,
+      "discovery_turns": 0,
+      "repeated_tool_requests": 0,
+      "repeated_failed_requests": 0,
+      "malformed_records": 0,
+      "partial_tail": false,
+      "child_patches_collected": 0,
+      "child_patch_apply_attempts": 0,
+      "child_patch_apply_successes": 0,
+      "test_pipelines_without_inline_pipefail": 8,
+      "zero_exit_with_failure_text": 3,
+      "maximum_request_output_tokens": 4994,
+      "maximum_request_input_tokens": 41034,
+      "requests_with_tool_protocol_errors": 0,
+      "last_finish_reason": "stop",
+      "last_response_content_chars": 1516,
+      "last_response_output_tokens": 675,
+      "final_answer_fallback": false,
+      "forced_finalization": false,
+      "accounted_output_tokens": 26743,
+      "by_purpose_output": {
+        "agent": 26743
+      },
+      "by_purpose_calls": {
+        "agent": 28
+      },
+      "finish_reasons": {
+        "tool_calls": 27,
+        "stop": 1
+      },
+      "tool_names": {
+        "bash": 30,
+        "edit": 2
+      },
+      "tool_errors": {
+        "tool_exit_error": 4
+      },
+      "events": {
+        "initial_messages": 1,
+        "budget": 28,
+        "model_request": 28,
+        "model": 28,
+        "checkpoint_intent": 32,
+        "checkpoint_receipt": 32,
+        "tool": 32,
+        "checkpoint_rollback": 4,
+        "final_answer": 1,
+        "budget_final": 1
+      },
+      "child_statuses": {},
+      "repeated_tool_names": {}
+    },
+    {
+      "instance_id": "pydata__xarray-6938",
+      "status": "timeout",
+      "attempt": "attempt-0577df6c",
+      "model_calls": 84,
+      "tool_calls": 84,
+      "output_tokens": 54467,
+      "input_tokens": 4059503,
+      "cached_tokens": 3900800,
+      "cache_usage_complete": true,
+      "model_seconds": 1478.5981256449595,
+      "tool_response_bytes": 124474,
+      "discovery_response_bytes": 0,
+      "discovery_model_output_tokens": 0,
+      "discovery_turns": 0,
+      "repeated_tool_requests": 1,
+      "repeated_failed_requests": 1,
+      "malformed_records": 0,
+      "partial_tail": false,
+      "child_patches_collected": 0,
+      "child_patch_apply_attempts": 0,
+      "child_patch_apply_successes": 0,
+      "test_pipelines_without_inline_pipefail": 1,
+      "zero_exit_with_failure_text": 0,
+      "maximum_request_output_tokens": 2208,
+      "maximum_request_input_tokens": 107548,
+      "requests_with_tool_protocol_errors": 0,
+      "last_finish_reason": "tool_calls",
+      "last_response_content_chars": 190,
+      "last_response_output_tokens": 951,
+      "final_answer_fallback": true,
+      "forced_finalization": true,
+      "accounted_output_tokens": 87235,
+      "by_purpose_output": {
+        "agent": 54467
+      },
+      "by_purpose_calls": {
+        "agent": 84
+      },
+      "finish_reasons": {
+        "tool_calls": 84
+      },
+      "tool_names": {
+        "bash": 72,
+        "read": 10,
+        "write": 2
+      },
+      "tool_errors": {
+        "tool_exit_error": 17,
+        "finalization_deadline": 1
+      },
+      "events": {
+        "initial_messages": 1,
+        "budget": 85,
+        "model_request": 85,
+        "model": 84,
+        "checkpoint_intent": 74,
+        "checkpoint_receipt": 74,
+        "tool": 84,
+        "checkpoint_rollback": 18,
+        "model_retry": 1,
+        "budget_retry": 1,
+        "final_answer": 1,
+        "budget_final": 1
+      },
+      "child_statuses": {},
+      "repeated_tool_names": {
+        "bash": 1
+      }
+    },
+    {
+      "instance_id": "pytest-dev__pytest-5262",
+      "status": "finished",
+      "attempt": "attempt-076bddd3",
+      "model_calls": 25,
+      "tool_calls": 24,
+      "output_tokens": 33938,
+      "input_tokens": 587256,
+      "cached_tokens": 545600,
+      "cache_usage_complete": true,
+      "model_seconds": 903.708282426931,
+      "tool_response_bytes": 27035,
+      "discovery_response_bytes": 0,
+      "discovery_model_output_tokens": 0,
+      "discovery_turns": 0,
+      "repeated_tool_requests": 0,
+      "repeated_failed_requests": 0,
+      "malformed_records": 0,
+      "partial_tail": false,
+      "child_patches_collected": 0,
+      "child_patch_apply_attempts": 0,
+      "child_patch_apply_successes": 0,
+      "test_pipelines_without_inline_pipefail": 9,
+      "zero_exit_with_failure_text": 0,
+      "maximum_request_output_tokens": 16384,
+      "maximum_request_input_tokens": 44771,
+      "requests_with_tool_protocol_errors": 0,
+      "last_finish_reason": "stop",
+      "last_response_content_chars": 1614,
+      "last_response_output_tokens": 698,
+      "final_answer_fallback": false,
+      "forced_finalization": false,
+      "accounted_output_tokens": 33938,
+      "by_purpose_output": {
+        "agent": 33938
+      },
+      "by_purpose_calls": {
+        "agent": 25
+      },
+      "finish_reasons": {
+        "tool_calls": 23,
+        "length": 1,
+        "stop": 1
+      },
+      "tool_names": {
+        "bash": 19,
+        "read": 2,
+        "edit": 1,
+        "write": 2
+      },
+      "tool_errors": {
+        "tool_exit_error": 4
+      },
+      "events": {
+        "initial_messages": 1,
+        "budget": 25,
+        "model_request": 25,
+        "model": 25,
+        "checkpoint_intent": 22,
+        "checkpoint_receipt": 22,
+        "tool": 24,
+        "checkpoint_rollback": 4,
+        "protocol_recovery": 1,
+        "final_answer": 1,
+        "budget_final": 1
+      },
+      "child_statuses": {},
+      "repeated_tool_names": {}
+    },
+    {
+      "instance_id": "scikit-learn__scikit-learn-14629",
+      "status": "timeout",
+      "attempt": "attempt-9b5d78c3",
+      "model_calls": 58,
+      "tool_calls": 71,
+      "output_tokens": 55585,
+      "input_tokens": 3273702,
+      "cached_tokens": 3160000,
+      "cache_usage_complete": true,
+      "model_seconds": 1430.1960334246978,
+      "tool_response_bytes": 111936,
+      "discovery_response_bytes": 0,
+      "discovery_model_output_tokens": 0,
+      "discovery_turns": 0,
+      "repeated_tool_requests": 0,
+      "repeated_failed_requests": 0,
+      "malformed_records": 0,
+      "partial_tail": false,
+      "child_patches_collected": 0,
+      "child_patch_apply_attempts": 0,
+      "child_patch_apply_successes": 0,
+      "test_pipelines_without_inline_pipefail": 9,
+      "zero_exit_with_failure_text": 0,
+      "maximum_request_output_tokens": 5675,
+      "maximum_request_input_tokens": 93451,
+      "requests_with_tool_protocol_errors": 0,
+      "last_finish_reason": "tool_calls",
+      "last_response_content_chars": 0,
+      "last_response_output_tokens": 123,
+      "final_answer_fallback": true,
+      "forced_finalization": true,
+      "accounted_output_tokens": 71969,
+      "by_purpose_output": {
+        "agent": 55585
+      },
+      "by_purpose_calls": {
+        "agent": 58
+      },
+      "finish_reasons": {
+        "tool_calls": 58
+      },
+      "tool_names": {
+        "bash": 68,
+        "read": 1,
+        "edit": 1,
+        "write": 1
+      },
+      "tool_errors": {
+        "tool_exit_error": 18,
+        "tool_timeout": 1
+      },
+      "events": {
+        "initial_messages": 1,
+        "budget": 59,
+        "model_request": 59,
+        "model": 58,
+        "checkpoint_intent": 70,
+        "checkpoint_receipt": 70,
+        "tool": 71,
+        "checkpoint_rollback": 19,
+        "final_answer": 1,
+        "budget_final": 1
+      },
+      "child_statuses": {},
+      "repeated_tool_names": {}
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-9281",
+      "status": "finished",
+      "attempt": "attempt-6cad6032",
+      "model_calls": 51,
+      "tool_calls": 61,
+      "output_tokens": 24903,
+      "input_tokens": 1457598,
+      "cached_tokens": 1344000,
+      "cache_usage_complete": true,
+      "model_seconds": 692.5657436139882,
+      "tool_response_bytes": 80668,
+      "discovery_response_bytes": 0,
+      "discovery_model_output_tokens": 0,
+      "discovery_turns": 0,
+      "repeated_tool_requests": 0,
+      "repeated_failed_requests": 0,
+      "malformed_records": 0,
+      "partial_tail": false,
+      "child_patches_collected": 0,
+      "child_patch_apply_attempts": 0,
+      "child_patch_apply_successes": 0,
+      "test_pipelines_without_inline_pipefail": 9,
+      "zero_exit_with_failure_text": 0,
+      "maximum_request_output_tokens": 3629,
+      "maximum_request_input_tokens": 59660,
+      "requests_with_tool_protocol_errors": 0,
+      "last_finish_reason": "stop",
+      "last_response_content_chars": 1561,
+      "last_response_output_tokens": 672,
+      "final_answer_fallback": false,
+      "forced_finalization": false,
+      "accounted_output_tokens": 24903,
+      "by_purpose_output": {
+        "agent": 24903
+      },
+      "by_purpose_calls": {
+        "agent": 51
+      },
+      "finish_reasons": {
+        "tool_calls": 50,
+        "stop": 1
+      },
+      "tool_names": {
+        "bash": 51,
+        "read": 9,
+        "edit": 1
+      },
+      "tool_errors": {
+        "tool_exit_error": 9
+      },
+      "events": {
+        "initial_messages": 1,
+        "budget": 51,
+        "model_request": 51,
+        "model": 51,
+        "checkpoint_intent": 52,
+        "checkpoint_receipt": 52,
+        "tool": 61,
+        "checkpoint_rollback": 9,
+        "final_answer": 1,
+        "budget_final": 1
+      },
+      "child_statuses": {},
+      "repeated_tool_names": {}
+    },
+    {
+      "instance_id": "sympy__sympy-20916",
+      "status": "finished",
+      "attempt": "attempt-e84c92c6",
+      "model_calls": 39,
+      "tool_calls": 38,
+      "output_tokens": 21593,
+      "input_tokens": 1089481,
+      "cached_tokens": 1006400,
+      "cache_usage_complete": true,
+      "model_seconds": 657.7357569271699,
+      "tool_response_bytes": 62853,
+      "discovery_response_bytes": 0,
+      "discovery_model_output_tokens": 0,
+      "discovery_turns": 0,
+      "repeated_tool_requests": 0,
+      "repeated_failed_requests": 0,
+      "malformed_records": 0,
+      "partial_tail": false,
+      "child_patches_collected": 0,
+      "child_patch_apply_attempts": 0,
+      "child_patch_apply_successes": 0,
+      "test_pipelines_without_inline_pipefail": 2,
+      "zero_exit_with_failure_text": 0,
+      "maximum_request_output_tokens": 3026,
+      "maximum_request_input_tokens": 47772,
+      "requests_with_tool_protocol_errors": 0,
+      "last_finish_reason": "stop",
+      "last_response_content_chars": 1453,
+      "last_response_output_tokens": 790,
+      "final_answer_fallback": false,
+      "forced_finalization": false,
+      "accounted_output_tokens": 21593,
+      "by_purpose_output": {
+        "agent": 21593
+      },
+      "by_purpose_calls": {
+        "agent": 39
+      },
+      "finish_reasons": {
+        "tool_calls": 38,
+        "stop": 1
+      },
+      "tool_names": {
+        "bash": 33,
+        "read": 4,
+        "edit": 1
+      },
+      "tool_errors": {
+        "tool_exit_error": 8
+      },
+      "events": {
+        "initial_messages": 1,
+        "budget": 39,
+        "model_request": 39,
+        "model": 39,
+        "checkpoint_intent": 34,
+        "checkpoint_receipt": 34,
+        "tool": 38,
+        "checkpoint_rollback": 8,
+        "final_answer": 1,
+        "budget_final": 1
+      },
+      "child_statuses": {},
+      "repeated_tool_names": {}
+    }
+  ],
+  "limitations": [
+    "The inline-pipefail counter inspects raw model commands; actual_harness_pipefail reports the adapter setting, which may prepend pipefail.",
+    "zero_exit_with_failure_text is a heuristic: source snippets, intentionally failing demonstrations or pre-existing failures can match.",
+    "Generation/operational diagnostics only: no reference patches, test patches or grader hints are read.",
+    "Discovery output includes the whole model turn (reasoning included), not an exact marginal token attribution.",
+    "Repeated identical calls may be intentional verification; failed repeats are candidates for inspection.",
+    "Child patch application is detected only for explicit git apply/patch commands naming collected artifacts; causal quality benefit is not inferred.",
+    "Incomplete final JSONL line is ignored during live reads; malformed complete records are counted.",
+    "Only the current/result attempt is summarized; server usage and conservatively accounted budget are separate."
+  ]
+}

@@ -119,7 +119,7 @@ bash: source conda, activate testbed, change to `/testbed`, then execute the com
 uses that same prefix, leaves input arguments unchanged, and activates conda even
 when pipefail is off. The earlier Docker smoke tested pi write/read, not Python
 interpreter activation; its label should not be read as proof of this specific
-property. A real-container interpreter comparison remains separate validation.
+property. A real-container interpreter comparison is recorded separately in `docs/evidence/pi-environment.json`: on 2026-12-13 at 13:49 UTC, after generation entered grading, both pi modes matched legacy testbed Python and imported installed `asgiref`. The disposable container was removed and no inference request or active-run modification occurred.
 
 
 ## Interpreting pipeline counters

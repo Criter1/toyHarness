@@ -47,7 +47,7 @@ These are **literal availability** checks. A matching path or command elsewhere 
 context counts as available; the metric does not prove preserved causal meaning, correct failure
 attribution, successful code repair or overall summary quality. Conversely, a correct paraphrase
 may fail an exact-string check. Inspect structured memory and evidence alongside these scores.
-No inference compaction result, model latency or summary-token cost has been measured yet.
+At offline preparation time no model inference had run; completed live results are recorded below.
 
 ```sh
 uv run python scripts/memory_probe.py prepare
@@ -102,3 +102,44 @@ input length. The live FIFO fitter searches these suffixes by binary search, wit
 server counts, reducing tokenizer requests from linear to logarithmic in the number of turns.
 A synthetic test verifies the same retained context as sequential FIFO. This keeps the three
 snapshot phase within its five-minute target without replacing exact counts with estimates.
+
+
+## Completed live result — 2026-12-13
+
+All three snapshots and six window comparisons completed. Exact server token counts:
+
+| Task | Original input | Compacted input | FIFO retained checks 32K / 64K | Compaction retained checks | Summary output tokens | Summary latency |
+| --- | ---: | ---: | --- | --- | ---: | ---: |
+| sympy__sympy-14248 | 123,376 | 6,240 | 4/7 / 6/7 | 3/7 | 2,595 | 60.45 s |
+| sphinx-doc__sphinx-7440 | 105,317 | 5,774 | 1/6 / 3/6 | 0/6 | 1,124 | 39.32 s |
+| astropy__astropy-14096 | 104,737 | 9,439 | 4/6 / 4/6 | 3/6 | 2,304 | 53.42 s |
+| Total | 333,430 | 21,453 | 9/19 / 13/19 | 6/19 | 6,023 | 153.18 s |
+
+Compaction reduced aggregate input by **93.57%**, but retained fewer registered literal checks
+than FIFO at both window sizes. All three structured summaries applied successfully, with no
+repair retries or subsequent FIFO fallback. The same summary is reused across both windows;
+its token cost is counted once. The summaries themselves consumed **353,230 prompt tokens**
+and **6,023 output tokens**, so smaller future contexts are not free. This probe does not measure
+net savings over a resumed multi-step agent or prove task-quality preservation.
+
+This is a compression/retention tradeoff, including a negative exact-retention result. Exact
+checks do not establish semantic correctness: for example, Sphinx memory retained a relative
+source path where the registered check expected its absolute spelling. Conversely, inspection
+found an epistemic weakness: SymPy memory reported the original agent's speculation about
+future test changes as a confident finding. No hidden tests or reference patches were supplied;
+these were the original agent's assumptions, which compaction should have kept explicitly
+uncertain. Astropy memory did retain the important warning that its current patch was broken
+and that its attempted weak-reference strategy conflicted with unhashable objects. These
+observations motivate preserving provenance/uncertainty, rather than claiming lossless memory.
+
+The complete probe took **158.24 seconds** (158.59 including process startup), from
+13:49:26.319655 to 13:52:04.909135 UTC. Both main generation and CPU grading were already complete
+before probe start; their performance snapshot was captured first. Serving-monitor statistics
+exclude probe traffic after the conservative 13:48:59.052561 UTC boundary.
+
+Evidence: [aggregate live report](evidence/memory-live.json),
+[execution boundary and main-performance hash](evidence/memory-execution-window.json), and
+per-task raw summary responses/events/context:
+[SymPy](evidence/memory-live-sympy__sympy-14248.json),
+[Sphinx](evidence/memory-live-sphinx-doc__sphinx-7440.json),
+[Astropy](evidence/memory-live-astropy__astropy-14096.json).

@@ -29,6 +29,18 @@
       "announced_start_utc": "2026-12-13T13:18:00Z",
       "run": "/home/benchmark/loola-agent-next/runs/20261213T131745Z-324900ba",
       "note": "Parent reports final run before/after counters exclude preceding probes; warm prefix cache retained. No further watcher inference."
+    },
+    {
+      "start_utc": "2026-12-13T13:48:59.052561+00:00",
+      "activity": "Standalone memory/compaction probe after final run timing complete and performance.json captured",
+      "source": "Compaction agent remote-clock boundary",
+      "exclude_from_final_run": true,
+      "actual_probe_subprocess_start_utc": "2026-12-13T13:49:26.319655+00:00",
+      "main_complete_utc": "2026-12-13T13:48:49.705994+00:00",
+      "main_performance_sha256": "b3b4988fbad40dab4c3b3d18a06cc52e6afff64cb394dc6bae51ed6837f0a7e2",
+      "probe_end_utc": "2026-12-13T13:52:04.909135+00:00",
+      "probe_exit_code": 0,
+      "probe_wall_seconds": 158.589
     }
   ],
   "caveats": [
@@ -36,5 +48,8 @@
     "60-second samples can miss short queue/occupancy peaks.",
     "Cumulative counters are process-wide: use per-run before/after metrics for exact run attribution.",
     "GPU KV usage is the serving metric; reusable prefix blocks may be counted as available capacity."
-  ]
+  ],
+  "final_run_summary_exclusive_end_utc": "2026-12-13T13:48:59.052561+00:00",
+  "watch_stopped_reason": "Parent requested immediate finalization; only the read-only watcher was stopped.",
+  "last_sample_utc": "2026-12-13T13:53:11.197874+00:00"
 }

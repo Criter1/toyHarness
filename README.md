@@ -4,6 +4,13 @@ Python 3.12 + uv. A parallel coding-agent harness with isolated task containers,
 SWE-bench grading, asynchronous structured compaction, lazy pi tools and versioned skills.
 Output-token budgets, recovery, checkpoints and up to two isolated child agents are feature flagged.
 
+**Measured diagnostic result:** 11/16 resolved vs 8/16 for the original harness on the same
+outcome-balanced subset; output tokens increased from 294,335 to 527,381. Final pipeline:30m48s.
+This is a bundled comparison, not a full SWE-bench score or individual feature attribution.
+The later goal/environment fixes are not included in that measured run.
+[Results and limitations](docs/results.md) · [Assignment answers](docs/assignment-answer.md) ·
+[Per-task comparison](docs/comparison.md)
+
 ```sh
 uv sync --locked --extra eval
 uv run python scripts/download_swe_bench.py
@@ -43,7 +50,7 @@ It drops entire old assistant/tool exchanges, retaining the system prompt and or
 Unimplemented experimental features are rejected during execution, not silently ignored.
 
 [Baseline/run instructions](docs/baseline.md) · [Design](docs/design.md) ·
-[Model research](docs/models.md) · [Assignment](docs/task.md) · [Session log](docs/session-log.md)
+[Model research](docs/models.md) · [Assignment](docs/task.md)
 
 For new pi-enabled profiles, prepare the pinned Linux runtime before running tasks:
 

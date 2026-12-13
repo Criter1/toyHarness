@@ -1,0 +1,1 @@
+{"selected": 16, "completed": 16, "statuses": {"finished": 11, "timeout": 5}, "wall_seconds": 1804.799622877501, "concurrency": 16, "prompt_tokens": 27221939, "completion_tokens": 527381, "cached_tokens": 25782400, "note": "Generation status only; quality requires official SWE-bench grading.", "output_tokens_per_wall_second": 292.21027825746364}
