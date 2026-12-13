@@ -1,0 +1,52 @@
+{
+  "baseline_run": "20261213T114250Z-35521b0c",
+  "seed": 42,
+  "instance_ids": [
+    "django__django-14672",
+    "django__django-12143",
+    "django__django-11749",
+    "django__django-11551",
+    "django__django-12193",
+    "django__django-14631",
+    "sphinx-doc__sphinx-9281",
+    "scikit-learn__scikit-learn-14629",
+    "pallets__flask-5014",
+    "sympy__sympy-20916",
+    "django__django-13012",
+    "django__django-14493",
+    "django__django-11299",
+    "pydata__xarray-6938",
+    "django__django-15916",
+    "pytest-dev__pytest-5262"
+  ],
+  "groups": {
+    "resolved_finished": [
+      "django__django-11299",
+      "django__django-12143",
+      "django__django-12193",
+      "django__django-13012",
+      "django__django-14631",
+      "django__django-14672",
+      "pallets__flask-5014",
+      "pytest-dev__pytest-5262"
+    ],
+    "unresolved_finished": [
+      "django__django-15916",
+      "pydata__xarray-6938",
+      "scikit-learn__scikit-learn-14629",
+      "sympy__sympy-20916"
+    ],
+    "unresolved_output_limit": [
+      "django__django-11551",
+      "django__django-11749",
+      "django__django-14493",
+      "sphinx-doc__sphinx-9281"
+    ]
+  },
+  "pool_sizes": {
+    "resolved_finished": 14,
+    "unresolved_finished": 4,
+    "unresolved_output_limit": 11
+  },
+  "note": "User-requested diagnostic selection: eight resolved finals, four unresolved finals, four output-limit cases. Outcome-balanced and not representative of full SWE-bench. Outcome labels remain host-only and are never included in model task prompts."
+}

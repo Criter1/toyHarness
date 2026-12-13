@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "source_run": "runs/20261213T114250Z-35521b0c",
+  "inference_executed": false,
+  "selection": "Three largest recorded peak-input trajectories; peak pre-model snapshots",
+  "fact_selection": "Literal historical observations from compaction-eligible old turns",
+  "windows": [
+    32768,
+    65536
+  ],
+  "snapshots": [
+    {
+      "file": "memory-sympy__sympy-14248.json",
+      "sha256": "5a6e3c226b5ba02e7b3d99743836236843f81ad0350d10bb2c9e3b55bfce20a3",
+      "task_id": "sympy__sympy-14248",
+      "facts": 7,
+      "recorded_input_tokens": 123376
+    },
+    {
+      "file": "memory-sphinx-doc__sphinx-7440.json",
+      "sha256": "b71d721921f6dc509a49688ec1e9f0ab7c40118a784961ff3dcbb4efa1456854",
+      "task_id": "sphinx-doc__sphinx-7440",
+      "facts": 6,
+      "recorded_input_tokens": 105317
+    },
+    {
+      "file": "memory-astropy__astropy-14096.json",
+      "sha256": "482e09260b2de9157fbc14568d51000c6ef670d89ddaf061fcc46eace253f9f9",
+      "task_id": "astropy__astropy-14096",
+      "facts": 6,
+      "recorded_input_tokens": 104737
+    }
+  ]
+}

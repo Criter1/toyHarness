@@ -1,0 +1,366 @@
+[
+  {
+    "strict": false,
+    "case": "name",
+    "started_at": 1797166743.7422323,
+    "seconds": 0.5404603481292725,
+    "http_status": 200,
+    "response": {
+      "id": "chatcmpl-bc909bd1a724099b",
+      "object": "chat.completion",
+      "created": 1797166743,
+      "model": "Qwen/Qwen3.8-27B-FP8",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": null,
+            "refusal": null,
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": [
+              {
+                "id": "chatcmpl-tool-985f7c76b908d9d5",
+                "type": "function",
+                "function": {
+                  "name": "bash",
+                  "arguments": "{\"command\": \"printf probe\"}"
+                }
+              }
+            ],
+            "reasoning": null
+          },
+          "logprobs": null,
+          "finish_reason": "tool_calls",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.25.1-tp4-d4a6ef9e",
+      "usage": {
+        "prompt_tokens": 362,
+        "total_tokens": 389,
+        "completion_tokens": 27,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "multimodal_tokens": null
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "metrics": {
+        "time_to_first_token_ms": 164.37937505543232,
+        "generation_time_ms": 362.254848703742,
+        "queue_time_ms": 0.006673857569694519,
+        "mean_itl_ms": 13.93287879629777,
+        "tokens_per_second": 51.268980977481796
+      }
+    }
+  },
+  {
+    "strict": false,
+    "case": "arguments",
+    "started_at": 1797166744.2831602,
+    "seconds": 0.579106330871582,
+    "http_status": 200,
+    "response": {
+      "id": "chatcmpl-939619cae693bcab",
+      "object": "chat.completion",
+      "created": 1797166744,
+      "model": "Qwen/Qwen3.8-27B-FP8",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": null,
+            "refusal": null,
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": [
+              {
+                "id": "chatcmpl-tool-9a05ded1c6de45fb",
+                "type": "function",
+                "function": {
+                  "name": "read",
+                  "arguments": "{\"path\": \"/testbed/README.md\"}"
+                }
+              }
+            ],
+            "reasoning": null
+          },
+          "logprobs": null,
+          "finish_reason": "tool_calls",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.25.1-tp4-d4a6ef9e",
+      "usage": {
+        "prompt_tokens": 362,
+        "total_tokens": 390,
+        "completion_tokens": 28,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "multimodal_tokens": null
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "metrics": {
+        "time_to_first_token_ms": 164.70382828265429,
+        "generation_time_ms": 363.8679441064596,
+        "queue_time_ms": 0.006907619535923004,
+        "mean_itl_ms": 13.476590522461466,
+        "tokens_per_second": 52.972938515883314
+      }
+    }
+  },
+  {
+    "strict": false,
+    "case": "final",
+    "started_at": 1797166744.8627994,
+    "seconds": 0.27086973190307617,
+    "http_status": 200,
+    "response": {
+      "id": "chatcmpl-9b3020f419d2f4f5",
+      "object": "chat.completion",
+      "created": 1797166744,
+      "model": "Qwen/Qwen3.8-27B-FP8",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "DONE",
+            "refusal": null,
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": null
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.25.1-tp4-d4a6ef9e",
+      "usage": {
+        "prompt_tokens": 350,
+        "total_tokens": 352,
+        "completion_tokens": 2,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "multimodal_tokens": null
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "metrics": {
+        "time_to_first_token_ms": 167.95476991683245,
+        "generation_time_ms": 51.64381209760904,
+        "queue_time_ms": 0.0063749030232429504,
+        "mean_itl_ms": 51.64381209760904,
+        "tokens_per_second": 9.10752693233909
+      }
+    }
+  },
+  {
+    "strict": true,
+    "case": "name",
+    "started_at": 1797166745.1344774,
+    "seconds": 0.8964018821716309,
+    "http_status": 200,
+    "response": {
+      "id": "chatcmpl-850dfd0a522ef2aa",
+      "object": "chat.completion",
+      "created": 1797166745,
+      "model": "Qwen/Qwen3.8-27B-FP8",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": null,
+            "refusal": null,
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": [
+              {
+                "id": "chatcmpl-tool-b55b82813ecdb08d",
+                "type": "function",
+                "function": {
+                  "name": "bash",
+                  "arguments": "{\"command\": \"printf probe\"}"
+                }
+              }
+            ],
+            "reasoning": null
+          },
+          "logprobs": null,
+          "finish_reason": "tool_calls",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.25.1-tp4-d4a6ef9e",
+      "usage": {
+        "prompt_tokens": 362,
+        "total_tokens": 389,
+        "completion_tokens": 27,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "multimodal_tokens": null
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "metrics": {
+        "time_to_first_token_ms": 169.7374088689685,
+        "generation_time_ms": 534.6342315897346,
+        "queue_time_ms": 109.48359314352274,
+        "mean_itl_ms": 20.562855061143637,
+        "tokens_per_second": 38.33203730692079
+      }
+    }
+  },
+  {
+    "strict": true,
+    "case": "arguments",
+    "started_at": 1797166746.031511,
+    "seconds": 0.5848712921142578,
+    "http_status": 200,
+    "response": {
+      "id": "chatcmpl-8ab5ba44b78f73ac",
+      "object": "chat.completion",
+      "created": 1797166746,
+      "model": "Qwen/Qwen3.8-27B-FP8",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": null,
+            "refusal": null,
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": [
+              {
+                "id": "chatcmpl-tool-9153f767b25e5120",
+                "type": "function",
+                "function": {
+                  "name": "read",
+                  "arguments": "{\"path\": \"/testbed/README.md\"}"
+                }
+              }
+            ],
+            "reasoning": null
+          },
+          "logprobs": null,
+          "finish_reason": "tool_calls",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.25.1-tp4-d4a6ef9e",
+      "usage": {
+        "prompt_tokens": 362,
+        "total_tokens": 390,
+        "completion_tokens": 28,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "multimodal_tokens": null
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "metrics": {
+        "time_to_first_token_ms": 165.16608092933893,
+        "generation_time_ms": 366.3110714405775,
+        "queue_time_ms": 0.0063963234424591064,
+        "mean_itl_ms": 13.567076720021388,
+        "tokens_per_second": 52.683355954521936
+      }
+    }
+  },
+  {
+    "strict": true,
+    "case": "final",
+    "started_at": 1797166746.617095,
+    "seconds": 0.276012659072876,
+    "http_status": 200,
+    "response": {
+      "id": "chatcmpl-8bcf0c8957b2f342",
+      "object": "chat.completion",
+      "created": 1797166746,
+      "model": "Qwen/Qwen3.8-27B-FP8",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "DONE",
+            "refusal": null,
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": null
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.25.1-tp4-d4a6ef9e",
+      "usage": {
+        "prompt_tokens": 350,
+        "total_tokens": 352,
+        "completion_tokens": 2,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "multimodal_tokens": null
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "metrics": {
+        "time_to_first_token_ms": 169.83644664287567,
+        "generation_time_ms": 52.23950557410717,
+        "queue_time_ms": 0.006715767085552216,
+        "mean_itl_ms": 52.23950557410717,
+        "tokens_per_second": 9.005927837003567
+      }
+    }
+  }
+]

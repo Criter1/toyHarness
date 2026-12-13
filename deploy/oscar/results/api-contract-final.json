@@ -1,0 +1,42 @@
+{
+  "tokenize_keys": [
+    "count",
+    "max_model_len",
+    "token_strs",
+    "tokens"
+  ],
+  "count": 321,
+  "token_array_length": 321,
+  "max_model_len": 200000,
+  "response_keys": [
+    "choices",
+    "created",
+    "id",
+    "kv_transfer_params",
+    "metrics",
+    "model",
+    "object",
+    "prompt_logprobs",
+    "prompt_text",
+    "prompt_token_ids",
+    "service_tier",
+    "system_fingerprint",
+    "usage"
+  ],
+  "usage": {
+    "prompt_tokens": 26,
+    "total_tokens": 28,
+    "completion_tokens": 2,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "multimodal_tokens": null
+    }
+  },
+  "metrics": {
+    "time_to_first_token_ms": 78.99394538253546,
+    "generation_time_ms": 39.45488855242729,
+    "queue_time_ms": 0.022163614630699158,
+    "mean_itl_ms": 39.45488855242729,
+    "tokens_per_second": 16.884927724135718
+  }
+}

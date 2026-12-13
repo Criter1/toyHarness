@@ -1,0 +1,11 @@
+{
+  "name": "precise_editing",
+  "description": "Make a small source fix with exact replacements and verify the diff.",
+  "tools": [
+    "read",
+    "edit",
+    "write",
+    "bash"
+  ],
+  "instructions": "Read the current source before editing. Match a unique exact oldText; combine overlapping changes. If matching fails, re-read and revise the edit instead of repeating it. Prefer targeted edits; use write only for new files or complete rewrites. Inspect git diff and keep the fix focused. Do not alter tests or commit changes in this benchmark."
+}

@@ -1,0 +1,294 @@
+{
+  "mode": "offline",
+  "inference_executed": false,
+  "token_method": "Serialized-byte proxy calibrated to recorded full-context prompt tokens; not exact",
+  "compaction_results": null,
+  "rows": [
+    {
+      "task_id": "sympy__sympy-14248",
+      "context_window": 32768,
+      "input_budget": 28416,
+      "input_bytes": 426387,
+      "fifo_bytes": 96564,
+      "fifo_removed_turns": 52,
+      "fifo_tokens_estimated": 27942,
+      "fifo_retention": {
+        "retained": 4,
+        "total": 7,
+        "rate": 0.5714285714285714,
+        "facts": [
+          {
+            "id": "fact-1",
+            "category": "source_path",
+            "retained": true
+          },
+          {
+            "id": "fact-2",
+            "category": "source_path",
+            "retained": true
+          },
+          {
+            "id": "fact-3",
+            "category": "source_path",
+            "retained": true
+          },
+          {
+            "id": "fact-4",
+            "category": "failed_command",
+            "retained": false
+          },
+          {
+            "id": "fact-5",
+            "category": "failed_command",
+            "retained": false
+          },
+          {
+            "id": "fact-6",
+            "category": "failed_command",
+            "retained": true
+          },
+          {
+            "id": "fact-7",
+            "category": "observed_error",
+            "retained": false
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "sympy__sympy-14248",
+      "context_window": 65536,
+      "input_budget": 61184,
+      "input_bytes": 426387,
+      "fifo_bytes": 210616,
+      "fifo_removed_turns": 32,
+      "fifo_tokens_estimated": 60943,
+      "fifo_retention": {
+        "retained": 6,
+        "total": 7,
+        "rate": 0.8571428571428571,
+        "facts": [
+          {
+            "id": "fact-1",
+            "category": "source_path",
+            "retained": true
+          },
+          {
+            "id": "fact-2",
+            "category": "source_path",
+            "retained": true
+          },
+          {
+            "id": "fact-3",
+            "category": "source_path",
+            "retained": true
+          },
+          {
+            "id": "fact-4",
+            "category": "failed_command",
+            "retained": false
+          },
+          {
+            "id": "fact-5",
+            "category": "failed_command",
+            "retained": true
+          },
+          {
+            "id": "fact-6",
+            "category": "failed_command",
+            "retained": true
+          },
+          {
+            "id": "fact-7",
+            "category": "observed_error",
+            "retained": true
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "sphinx-doc__sphinx-7440",
+      "context_window": 32768,
+      "input_budget": 28416,
+      "input_bytes": 420873,
+      "fifo_bytes": 113480,
+      "fifo_removed_turns": 56,
+      "fifo_tokens_estimated": 28397,
+      "fifo_retention": {
+        "retained": 1,
+        "total": 6,
+        "rate": 0.16666666666666666,
+        "facts": [
+          {
+            "id": "fact-1",
+            "category": "source_path",
+            "retained": false
+          },
+          {
+            "id": "fact-2",
+            "category": "source_path",
+            "retained": false
+          },
+          {
+            "id": "fact-3",
+            "category": "source_path",
+            "retained": true
+          },
+          {
+            "id": "fact-4",
+            "category": "failed_command",
+            "retained": false
+          },
+          {
+            "id": "fact-5",
+            "category": "failed_command",
+            "retained": false
+          },
+          {
+            "id": "fact-6",
+            "category": "failed_command",
+            "retained": false
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "sphinx-doc__sphinx-7440",
+      "context_window": 65536,
+      "input_budget": 61184,
+      "input_bytes": 420873,
+      "fifo_bytes": 241616,
+      "fifo_removed_turns": 31,
+      "fifo_tokens_estimated": 60461,
+      "fifo_retention": {
+        "retained": 3,
+        "total": 6,
+        "rate": 0.5,
+        "facts": [
+          {
+            "id": "fact-1",
+            "category": "source_path",
+            "retained": false
+          },
+          {
+            "id": "fact-2",
+            "category": "source_path",
+            "retained": false
+          },
+          {
+            "id": "fact-3",
+            "category": "source_path",
+            "retained": true
+          },
+          {
+            "id": "fact-4",
+            "category": "failed_command",
+            "retained": false
+          },
+          {
+            "id": "fact-5",
+            "category": "failed_command",
+            "retained": true
+          },
+          {
+            "id": "fact-6",
+            "category": "failed_command",
+            "retained": true
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "astropy__astropy-14096",
+      "context_window": 32768,
+      "input_budget": 28416,
+      "input_bytes": 419812,
+      "fifo_bytes": 113151,
+      "fifo_removed_turns": 33,
+      "fifo_tokens_estimated": 28230,
+      "fifo_retention": {
+        "retained": 3,
+        "total": 6,
+        "rate": 0.5,
+        "facts": [
+          {
+            "id": "fact-1",
+            "category": "source_path",
+            "retained": false
+          },
+          {
+            "id": "fact-2",
+            "category": "source_path",
+            "retained": false
+          },
+          {
+            "id": "fact-3",
+            "category": "source_path",
+            "retained": false
+          },
+          {
+            "id": "fact-4",
+            "category": "observed_error",
+            "retained": true
+          },
+          {
+            "id": "fact-5",
+            "category": "observed_error",
+            "retained": true
+          },
+          {
+            "id": "fact-6",
+            "category": "observed_error",
+            "retained": true
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "astropy__astropy-14096",
+      "context_window": 65536,
+      "input_budget": 61184,
+      "input_bytes": 419812,
+      "fifo_bytes": 238589,
+      "fifo_removed_turns": 17,
+      "fifo_tokens_estimated": 59525,
+      "fifo_retention": {
+        "retained": 4,
+        "total": 6,
+        "rate": 0.6666666666666666,
+        "facts": [
+          {
+            "id": "fact-1",
+            "category": "source_path",
+            "retained": false
+          },
+          {
+            "id": "fact-2",
+            "category": "source_path",
+            "retained": true
+          },
+          {
+            "id": "fact-3",
+            "category": "source_path",
+            "retained": false
+          },
+          {
+            "id": "fact-4",
+            "category": "observed_error",
+            "retained": true
+          },
+          {
+            "id": "fact-5",
+            "category": "observed_error",
+            "retained": true
+          },
+          {
+            "id": "fact-6",
+            "category": "observed_error",
+            "retained": true
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "watch_file": "full16-watch.jsonl",
+  "sampling_seconds": 60,
+  "purpose": "Read-only serving metrics and GPU headroom; no inference from this watcher.",
+  "stages": [
+    {
+      "announced_start_utc": "2026-12-13T12:50:00Z",
+      "run": "/home/benchmark/loola-agent-next/runs/20261213T124953Z-4043f1ae",
+      "unit": "loola-full16-core-20261213",
+      "end_reason": "Aborted by parent for user-requested strict-tool restart"
+    },
+    {
+      "approximate_start_utc": "2026-12-13T13:00:00Z",
+      "activity": "Parent ran six short strict/non-strict direct inference probes during the core run",
+      "caveat": "Global counters in this interval include both workloads; watcher itself made no inference requests."
+    },
+    {
+      "announced_start_utc": "2026-12-13T13:02:30Z",
+      "run": "/home/benchmark/loola-agent-next/runs/20261213T130215Z-d83873b0",
+      "unit": "loola-full16-strict-20261213",
+      "note": "Parent reports clean before-metrics snapshot and no further direct probes."
+    }
+  ],
+  "caveats": [
+    "Timestamps are parent-announced stage boundaries; exact per-run manifests remain authoritative.",
+    "60-second samples can miss short queue/occupancy peaks.",
+    "Cumulative counters are process-wide: use per-run before/after metrics for exact run attribution.",
+    "GPU KV usage is the serving metric; reusable prefix blocks may be counted as available capacity."
+  ]
+}

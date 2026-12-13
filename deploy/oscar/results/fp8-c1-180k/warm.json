@@ -1,0 +1,22 @@
+{
+  "phase": "warm",
+  "prompt_tokens": 180000,
+  "concurrency": 1,
+  "wall_seconds": 2.093581401742995,
+  "results": [
+    {
+      "index": 0,
+      "seconds": 2.0917743714526296,
+      "usage": {
+        "prompt_tokens": 180016,
+        "total_tokens": 180144,
+        "completion_tokens": 128,
+        "prompt_tokens_details": {
+          "cached_tokens": 177600,
+          "multimodal_tokens": null
+        }
+      },
+      "finish_reason": "length"
+    }
+  ]
+}

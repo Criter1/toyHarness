@@ -1,0 +1,16 @@
+{
+  "chat_ok": true,
+  "tool_roundtrip_ok": true,
+  "chat_usage": {
+    "prompt_tokens": 28,
+    "total_tokens": 31,
+    "completion_tokens": 3,
+    "prompt_tokens_details": null
+  },
+  "tool_usage": {
+    "prompt_tokens": 301,
+    "total_tokens": 336,
+    "completion_tokens": 35,
+    "prompt_tokens_details": null
+  }
+}

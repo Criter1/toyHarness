@@ -1,0 +1,33 @@
+[project]
+name = "loola-agent"
+version = "0.1.0"
+description = "Reproducible coding-agent experiments for SWE-bench"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.10,<3",
+    "huggingface-hub>=0.28,<2",
+    "pyarrow>=19,<24",
+    "httpx>=0.28,<1",
+    "jsonschema>=4.23,<5",
+]
+
+[project.scripts]
+loola = "loola_agent.cli:main"
+
+[project.optional-dependencies]
+eval = [
+    "swebench>=4,<5",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100

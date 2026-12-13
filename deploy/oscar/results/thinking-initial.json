@@ -1,0 +1,12 @@
+{
+  "reasoning_effort": "xhigh",
+  "code_syntax_ok": true,
+  "reasoning_present": true,
+  "usage": {
+    "prompt_tokens": 95,
+    "total_tokens": 247,
+    "completion_tokens": 152,
+    "prompt_tokens_details": null
+  },
+  "finish_reason": "stop"
+}

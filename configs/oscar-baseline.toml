@@ -1,0 +1,31 @@
+name = "oscar-fp8-baseline-32"
+seed = 42
+concurrency = 16
+max_steps = 100
+timeout_seconds = 1800
+
+[model]
+name = "Qwen/Qwen3.8-27B-FP8"
+revision = "c3a462cc3d38cf351f3b26cbd763469eeb74ef81"
+base_url = "http://127.0.0.1:18000/v1"
+temperature = 1.0
+top_p = 0.95
+top_k = 20
+reasoning_effort = "xhigh"
+context_window = 200000
+max_output_tokens = 8192
+request_timeout_seconds = 600
+
+[sandbox]
+docker_command = ["sudo", "-n", "docker"]
+cpus = 2
+memory = "4g"
+command_timeout_seconds = 120
+max_output_bytes = 2000000
+
+[features]
+dynamic_loading = false
+context_compaction = false
+tool_output_truncation = false
+repository_map = false
+self_verification = false

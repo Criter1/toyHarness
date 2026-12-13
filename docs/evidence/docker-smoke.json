@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-13",
+  "host": "Oscar",
+  "script": "scripts/smoke_sandbox.py",
+  "inference_requests": 0,
+  "baseline_source_modified": false,
+  "passed": [
+    "failed_tool_side_effect_rolled_back_prior_changes_preserved",
+    "durable_receipt_prevents_duplicate_execution",
+    "child_snapshot_isolation_and_incremental_patch",
+    "bounded_bash_output_with_full_artifact",
+    "vendored_pi_in_task_environment"
+  ],
+  "events": ["checkpoint_intent", "checkpoint_rollback", "checkpoint_receipt"]
+}

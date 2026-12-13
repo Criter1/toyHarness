@@ -1,0 +1,36 @@
+{
+  "phase": "warm",
+  "prompt_tokens": 4096,
+  "concurrency": 2,
+  "wall_seconds": 1.5662200963124633,
+  "results": [
+    {
+      "index": 0,
+      "seconds": 1.56519821472466,
+      "usage": {
+        "prompt_tokens": 4112,
+        "total_tokens": 4176,
+        "completion_tokens": 64,
+        "prompt_tokens_details": {
+          "cached_tokens": 1600,
+          "multimodal_tokens": null
+        }
+      },
+      "finish_reason": "length"
+    },
+    {
+      "index": 1,
+      "seconds": 1.5300911171361804,
+      "usage": {
+        "prompt_tokens": 4112,
+        "total_tokens": 4176,
+        "completion_tokens": 64,
+        "prompt_tokens_details": {
+          "cached_tokens": 1600,
+          "multimodal_tokens": null
+        }
+      },
+      "finish_reason": "length"
+    }
+  ]
+}

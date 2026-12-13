@@ -1,0 +1,67 @@
+name = "oscar-dynamic-16"
+seed = 42
+max_steps = 100
+timeout_seconds = 1800
+concurrency = 16
+dataset_dir = "data/swe_bench_verified"
+runs_dir = "runs"
+
+[model]
+name = "Qwen/Qwen3.8-27B-FP8"
+base_url = "http://127.0.0.1:18000/v1"
+revision = "c3a462cc3d38cf351f3b26cbd763469eeb74ef81"
+temperature = 1.0
+top_p = 0.95
+top_k = 20
+reasoning_effort = "xhigh"
+max_output_tokens = 16384
+context_window = 200000
+request_timeout_seconds = 600
+
+[features]
+drop_old_turns = true
+dynamic_loading = true
+context_compaction = false
+tool_output_truncation = true
+pipefail = true
+tool_compatibility = false
+strict_tool_calls = true
+repository_map = false
+self_verification = false
+pi_tools = true
+skills = true
+recover_output_limit = true
+structured_errors = true
+checkpointing = true
+token_budget = true
+subagents = false
+
+[sandbox]
+docker_command = ["sudo", "-n", "docker"]
+cpus = 2
+memory = "4g"
+command_timeout_seconds = 120
+max_output_bytes = 2000000
+
+[budget]
+output_tokens = 200000
+final_answer_reserve = 2048
+recovery_attempts = 3
+
+[compaction]
+trigger_fraction = 0.75
+hard_fraction = 0.9
+recent_turns = 6
+summary_output_tokens = 4096
+retries = 2
+
+[tools]
+max_output_bytes = 16384
+max_output_lines = 400
+runtime_dir = "/home/benchmark/loola-pi-tools-runtime"
+catalog_path = "vendor/pi-tools/catalog.json"
+skills_dir = "skills/catalog"
+checkpoint_policy = "on_error"
+
+[subagents]
+max_agents = 2

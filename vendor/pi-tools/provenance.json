@@ -1,0 +1,118 @@
+{
+  "package": "@earendil-works/pi-coding-agent",
+  "version": "1.7.0",
+  "repository": "https://github.com/earendil-works/pi",
+  "license": "MIT",
+  "files": [
+    {
+      "path": "core/tools/read.js",
+      "upstream_sha256": "0fa71ef3202dbb88ad002d14cc211ab12ed1a6d2336ff07441810016027122bb",
+      "vendored_sha256": "0fa71ef3202dbb88ad002d14cc211ab12ed1a6d2336ff07441810016027122bb",
+      "modified": false
+    },
+    {
+      "path": "core/tools/edit.js",
+      "upstream_sha256": "6e7fa99a8ac15e8a42d56158f52bd49c68a977a530a143f162858f755af572c5",
+      "vendored_sha256": "6e7fa99a8ac15e8a42d56158f52bd49c68a977a530a143f162858f755af572c5",
+      "modified": false
+    },
+    {
+      "path": "core/tools/write.js",
+      "upstream_sha256": "0e9daec15a5001cafe651db391aed63a463c346d29b60e6dc91ef09477fd22f5",
+      "vendored_sha256": "0e9daec15a5001cafe651db391aed63a463c346d29b60e6dc91ef09477fd22f5",
+      "modified": false
+    },
+    {
+      "path": "core/tools/bash.js",
+      "upstream_sha256": "2f371da85487d37e198e432f0fef000fffd7815ebf50044a54e1febb157a8109",
+      "vendored_sha256": "2f371da85487d37e198e432f0fef000fffd7815ebf50044a54e1febb157a8109",
+      "modified": false
+    },
+    {
+      "path": "core/tools/grep.js",
+      "upstream_sha256": "99187a58f9aeae86c70889f7beeb0e8a516d831c87fe7068def84dc068ead922",
+      "vendored_sha256": "28eb8e5f659943916dfa25918f559352f6ff432c3d38b61cb3c057f77e4095ce",
+      "modified": true
+    },
+    {
+      "path": "core/tools/find.js",
+      "upstream_sha256": "97dd507d15d0cb6b789ff1edfa792a672213015af3ebf56b9e7cc6fc39571190",
+      "vendored_sha256": "ecd6fb7258ac48f741c7f6cb608d70e3cdf385e8930cf83e42a7188d86fc6599",
+      "modified": true
+    },
+    {
+      "path": "core/tools/ls.js",
+      "upstream_sha256": "77ea89d293116dd791d3f7e7259dd6c4e2f75aef05060a3eba96f3e1d6a8ef5a",
+      "vendored_sha256": "22fbef19d42337631fd40c3b0371a5837d5090884db07970b7cf9460220e83cd",
+      "modified": true
+    },
+    {
+      "path": "core/tools/edit-diff.js",
+      "upstream_sha256": "d1a87b8fc68ae65843352f30ee8430a649177d47fb5a04480200620d7cc9cdfc",
+      "vendored_sha256": "d1a87b8fc68ae65843352f30ee8430a649177d47fb5a04480200620d7cc9cdfc",
+      "modified": false
+    },
+    {
+      "path": "core/tools/path-utils.js",
+      "upstream_sha256": "76acb2622a7f4f54c871a553501340829580f0f9caad627e7dafb8aee8b449af",
+      "vendored_sha256": "76acb2622a7f4f54c871a553501340829580f0f9caad627e7dafb8aee8b449af",
+      "modified": false
+    },
+    {
+      "path": "core/tools/truncate.js",
+      "upstream_sha256": "544b9c46a87e0bc2751919ce6ef37a47038cdbee5655b3723e7c24fe7a4db5ae",
+      "vendored_sha256": "feb9e03e1761031c9064d7eec5d2f743cbd547a8486b0b248a4d7ae065cd8eeb",
+      "modified": true
+    },
+    {
+      "path": "core/tools/file-mutation-queue.js",
+      "upstream_sha256": "cd300f1ecae2b8d45a7c69011221f4f2e4e289865bf879df537c859889f26e5b",
+      "vendored_sha256": "cd300f1ecae2b8d45a7c69011221f4f2e4e289865bf879df537c859889f26e5b",
+      "modified": false
+    },
+    {
+      "path": "core/tools/output-accumulator.js",
+      "upstream_sha256": "c0a41d07ce6aa75d2459b853cb77b450852763ad478f471dc3178bba71e45215",
+      "vendored_sha256": "c0a41d07ce6aa75d2459b853cb77b450852763ad478f471dc3178bba71e45215",
+      "modified": false
+    },
+    {
+      "path": "core/tools/tool-definition-wrapper.js",
+      "upstream_sha256": "02fe785c52294d14216605d40d5592ac2accd1a3125891523e2a6c87feb5810c",
+      "vendored_sha256": "02fe785c52294d14216605d40d5592ac2accd1a3125891523e2a6c87feb5810c",
+      "modified": false
+    },
+    {
+      "path": "utils/paths.js",
+      "upstream_sha256": "1ec599ce7dc000d4684d66dfe0a1a17159fd8fcf04261a1c8aab5c33cb856043",
+      "vendored_sha256": "1ec599ce7dc000d4684d66dfe0a1a17159fd8fcf04261a1c8aab5c33cb856043",
+      "modified": false
+    },
+    {
+      "path": "utils/text.js",
+      "upstream_sha256": "e5520be5740ddb7d67ebd09ef33ea2aee2e360925593ad3a7842b6534304a0f3",
+      "vendored_sha256": "e5520be5740ddb7d67ebd09ef33ea2aee2e360925593ad3a7842b6534304a0f3",
+      "modified": false
+    },
+    {
+      "path": "utils/child-process.js",
+      "upstream_sha256": "cfc7b3361e42b61ee75aecc2b436ff7462f7e4431b4b646da7166f3c5706c9b8",
+      "vendored_sha256": "cfc7b3361e42b61ee75aecc2b436ff7462f7e4431b4b646da7166f3c5706c9b8",
+      "modified": false
+    },
+    {
+      "path": "utils/shell.js",
+      "upstream_sha256": "ff3e3a45757a600e2409ac222fffdba483d09b53a514907dd0c391fde46bae96",
+      "vendored_sha256": "ff3e3a45757a600e2409ac222fffdba483d09b53a514907dd0c391fde46bae96",
+      "modified": false
+    },
+    {
+      "path": "utils/output-files.js",
+      "upstream_sha256": "96ec855bc21e3008b5c7f8ba37636a3f6c5e7bed262671f1cb8d0b90a5385a7c",
+      "vendored_sha256": "7d5fc6a69e3679d53758a57b693304d8ca7b0e4526b7d56f021d7d5181df9468",
+      "modified": true
+    }
+  ],
+  "license_source": "https://raw.githubusercontent.com/earendil-works/pi/main/LICENSE",
+  "license_sha256": "4780a6e9d4b2213784027092b8f305d49059728495fab1ddb93f3c6fb8b283c7"
+}

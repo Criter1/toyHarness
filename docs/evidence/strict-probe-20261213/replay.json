@@ -1,0 +1,148 @@
+[
+  {
+    "case": "Bash",
+    "source": "/home/benchmark/loola-agent-next/runs/20261213T124953Z-4043f1ae/tasks/django__django-12143/attempt-5adb753c/trajectory.jsonl",
+    "original_call": {
+      "id": "chatcmpl-tool-b03def22fd0069e5",
+      "type": "function",
+      "function": {
+        "name": "Bash",
+        "arguments": "{\"command\": \"ls -la\"}"
+      }
+    },
+    "started_at": 1797166855.3942783,
+    "seconds": 5.501641750335693,
+    "http_status": 200,
+    "response": {
+      "id": "chatcmpl-aed70cc5623e7f58",
+      "object": "chat.completion",
+      "created": 1797166855,
+      "model": "Qwen/Qwen3.8-27B-FP8",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": null,
+            "refusal": null,
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": [
+              {
+                "id": "chatcmpl-tool-b431ed5791dec227",
+                "type": "function",
+                "function": {
+                  "name": "bash",
+                  "arguments": "{\"command\": \"grep -n \\\"pk_pattern\\\" /testbed/django/contrib/admin/options.py\"}"
+                }
+              }
+            ],
+            "reasoning": "Let's start by checking the issue. According to the bug report, there's a problem on line 1634 of `admin/options.py`:\n\n```python\npk_pattern = re.compile(r'{}-\\d+-{}$'.format(prefix, self.model._meta.pk.name))\n```\n\nBecause the prefix isn't escaped, if the formset's prefix contains regex special characters, this regex could malfunction. The fix is to use `re.escape()`.\n\nLet's take a look at the repository.\n"
+          },
+          "logprobs": null,
+          "finish_reason": "tool_calls",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.25.1-tp4-d4a6ef9e",
+      "usage": {
+        "prompt_tokens": 2244,
+        "total_tokens": 2394,
+        "completion_tokens": 150,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "multimodal_tokens": null
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "metrics": {
+        "time_to_first_token_ms": 477.34137531369925,
+        "generation_time_ms": 2837.7184411510825,
+        "queue_time_ms": 2120.216862298548,
+        "mean_itl_ms": 19.045090209067666,
+        "tokens_per_second": 45.24805231416963
+      }
+    },
+    "validation_errors": []
+  },
+  {
+    "case": "Read",
+    "source": "/home/benchmark/loola-agent-next/runs/20261213T124953Z-4043f1ae/tasks/django__django-12143/attempt-5adb753c/trajectory.jsonl",
+    "original_call": {
+      "id": "chatcmpl-tool-8bb3ddb9556a163c",
+      "type": "function",
+      "function": {
+        "name": "Read",
+        "arguments": "{\"file_path\": \"django/contrib/admin/options.py\", \"limit\": \"50\"}"
+      }
+    },
+    "started_at": 1797166860.8961327,
+    "seconds": 3.0042123794555664,
+    "http_status": 200,
+    "response": {
+      "id": "chatcmpl-afd31775908806e9",
+      "object": "chat.completion",
+      "created": 1797166860,
+      "model": "Qwen/Qwen3.8-27B-FP8",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Let me search for the available tools, since bash isn't working directly.",
+            "refusal": null,
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": [
+              {
+                "id": "chatcmpl-tool-97b337dfef3288bb",
+                "type": "function",
+                "function": {
+                  "name": "search_tools",
+                  "arguments": "{\"query\": \"run shell command bash execute\"}"
+                }
+              }
+            ],
+            "reasoning": "The Bash tool doesn't work. Let me try searching for a shell execution tool. The tool names might be different. I'll look into it.\n"
+          },
+          "logprobs": null,
+          "finish_reason": "tool_calls",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.25.1-tp4-d4a6ef9e",
+      "usage": {
+        "prompt_tokens": 2755,
+        "total_tokens": 2833,
+        "completion_tokens": 78,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "multimodal_tokens": null
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "metrics": {
+        "time_to_first_token_ms": 575.4949431866407,
+        "generation_time_ms": 2324.5703307911754,
+        "queue_time_ms": 0.007081776857376099,
+        "mean_itl_ms": 30.18922507521007,
+        "tokens_per_second": 26.895946342963818
+      }
+    },
+    "validation_errors": []
+  }
+]

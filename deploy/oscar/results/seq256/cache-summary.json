@@ -1,0 +1,52 @@
+{
+  "cold": {
+    "concurrency": 2,
+    "tokens_per_prompt": 4096,
+    "wall_seconds": 6.4480859423056245,
+    "prompt_tokens": 8192,
+    "completion_tokens": 128,
+    "output_tokens_per_second": 19.85085204280503,
+    "errors": 0,
+    "peak_metrics": {
+      "vllm:kv_cache_usage_perc": 0.01436031331592691,
+      "vllm:num_requests_running": 2.0,
+      "vllm:num_requests_waiting": 0.0
+    },
+    "counter_deltas": {
+      "vllm:prefix_cache_hits_total": 0.0,
+      "vllm:prefix_cache_queries_total": 8192.0,
+      "vllm:num_preemptions_total": 0.0,
+      "vllm:spec_decode_num_draft_tokens_total": 117.0,
+      "vllm:spec_decode_num_accepted_tokens_total": 91.0,
+      "vllm:time_to_first_token_seconds_sum": 5.839053630828857,
+      "vllm:time_to_first_token_seconds_count": 2.0,
+      "vllm:e2e_request_latency_seconds_sum": 12.050229549407959,
+      "vllm:e2e_request_latency_seconds_count": 2.0
+    }
+  },
+  "warm": {
+    "concurrency": 2,
+    "tokens_per_prompt": 4096,
+    "wall_seconds": 1.5662200963124633,
+    "prompt_tokens": 8224,
+    "completion_tokens": 128,
+    "output_tokens_per_second": 81.72542307518943,
+    "errors": 0,
+    "peak_metrics": {
+      "vllm:kv_cache_usage_perc": 0.0,
+      "vllm:num_requests_running": 0.0,
+      "vllm:num_requests_waiting": 0.0
+    },
+    "counter_deltas": {
+      "vllm:prefix_cache_hits_total": 3200.0,
+      "vllm:prefix_cache_queries_total": 8224.0,
+      "vllm:num_preemptions_total": 0.0,
+      "vllm:spec_decode_num_draft_tokens_total": 105.0,
+      "vllm:spec_decode_num_accepted_tokens_total": 91.0,
+      "vllm:time_to_first_token_seconds_sum": 1.89454984664917,
+      "vllm:time_to_first_token_seconds_count": 2.0,
+      "vllm:e2e_request_latency_seconds_sum": 3.086122751235962,
+      "vllm:e2e_request_latency_seconds_count": 2.0
+    }
+  }
+}

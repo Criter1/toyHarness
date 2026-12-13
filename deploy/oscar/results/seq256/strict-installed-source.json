@@ -1,0 +1,99 @@
+{
+  "captured_at": "2026-12-13T13:11:03.050080+00:00",
+  "vllm_version": "0.25.1",
+  "xgrammar_version": "0.2.3",
+  "files": {
+    "parser_alias": {
+      "path": "/usr/local/lib/python3.12/dist-packages/vllm/tool_parsers/__init__.py",
+      "sha256": "98194c4a12e8e2a52d4b5bb3bf2de9cc067f942dd8dc9b84f114b971112a756a",
+      "snippets": [
+        {
+          "line": 157,
+          "text": "    \"qwen3_coder\": (\n        \"qwen3_engine_tool_parser\",\n        \"Qwen3EngineToolParser\",\n    ),"
+        }
+      ]
+    },
+    "qwen_parser": {
+      "path": "/usr/local/lib/python3.12/dist-packages/vllm/tool_parsers/qwen3_engine_tool_parser.py",
+      "sha256": "3cf83a2a9408d72c79082825464b2c4dea1147ff390289dfb8936c5501114be9",
+      "snippets": [
+        {
+          "line": 7,
+          "text": "class Qwen3EngineToolParser(Qwen3ParserToolAdapter):  # type: ignore[valid-type, misc]\n    structural_tag_model = \"qwen_3_coder\""
+        },
+        {
+          "line": 8,
+          "text": "    structural_tag_model = \"qwen_3_coder\""
+        }
+      ]
+    },
+    "base_parser": {
+      "path": "/usr/local/lib/python3.12/dist-packages/vllm/tool_parsers/abstract_tool_parser.py",
+      "sha256": "eb209e6e7210d8516d973080eab3915b2a3988eea71fd4d013e02a063cae21c8",
+      "snippets": [
+        {
+          "line": 168,
+          "text": "    def get_structural_tag(\n        self,\n        request: ChatCompletionRequest | ResponsesRequest,\n        *,"
+        },
+        {
+          "line": 176,
+          "text": "        if not envs.VLLM_ENFORCE_STRICT_TOOL_CALLING:\n            return None\n        from vllm.tool_parsers.structural_tag_registry import get_model_structural_tag\n"
+        }
+      ]
+    },
+    "structural_registry": {
+      "path": "/usr/local/lib/python3.12/dist-packages/vllm/tool_parsers/structural_tag_registry.py",
+      "sha256": "464642ddf07c143394071e68c69fb95029913e04907b363a31698585529952cf",
+      "snippets": [
+        {
+          "line": 109,
+          "text": "    if tool_choice == \"auto\" and not _any_tool_strict(tools):\n        return None\n\n    dumped_tools = [_dump_tool_for_xgrammar(tool) for tool in tools]"
+        }
+      ]
+    },
+    "environment": {
+      "path": "/usr/local/lib/python3.12/dist-packages/vllm/envs.py",
+      "sha256": "15ab853b73b26da5dc2808699138dff7217b72b9f661da274cc0c9f6c262f631",
+      "snippets": [
+        {
+          "line": 1619,
+          "text": "    \"VLLM_ENFORCE_STRICT_TOOL_CALLING\": lambda: (\n        os.getenv(\"VLLM_ENFORCE_STRICT_TOOL_CALLING\", \"True\").lower() in (\"true\", \"1\")\n    ),\n    # Control the max chunk bytes (in MB) for the rpc message queue."
+        }
+      ]
+    },
+    "xgrammar_builder": {
+      "path": "/usr/local/lib/python3.12/dist-packages/xgrammar/builtin_structural_tag.py",
+      "sha256": "4543784a700f855dd8118297695eda375f169c75215399f3b662dbe985ba99b6",
+      "snippets": [
+        {
+          "line": 956,
+          "text": "@register_model_structural_tag(\"qwen_3_coder\")\ndef get_qwen_3_5_structural_tag(\n    tools: Optional[List[FunctionToolParam]] = None,\n    builtin_tools: Optional[List[BuiltinToolParam]] = None,"
+        },
+        {
+          "line": 995,
+          "text": "    TOOL_CALL_TRIGGER = \"<tool_call>\\n<function=\"\n    THINK_TAG_END = \"</think>\"\n    THINK_SUFFIX = \"\\n\\n\"\n    THINK_EXCLUDE_TOKENS = [\"<think>\", \"</think>\"]"
+        },
+        {
+          "line": 1009,
+          "text": "                    begin=f\"{TOOL_CALL_BEGIN_PREFIX}{name}{TOOL_CALL_BEGIN_SUFFIX}\",\n                    content=JSONSchemaFormat(\n                        json_schema=parameters, style=\"qwen_xml\", any_order=any_order\n                    ),"
+        },
+        {
+          "line": 1050,
+          "text": "                    begin=f\"{TOOL_CALL_BEGIN_PREFIX}{name}{TOOL_CALL_BEGIN_SUFFIX}\",\n                    content=JSONSchemaFormat(\n                        json_schema=parameters, style=\"qwen_xml\", any_order=any_order\n                    ),"
+        }
+      ]
+    },
+    "triggered_format": {
+      "path": "/usr/local/lib/python3.12/dist-packages/xgrammar/structural_tag.py",
+      "sha256": "1cebc7475972401865bf3afb47809ef498026cdd10d8d2589d9d07ca13b12dc5",
+      "snippets": [
+        {
+          "line": 167,
+          "text": "class TriggeredTagsFormat(BaseModel):\n    \"\"\"A format that matches triggered tags. It can allow any output until a trigger is\n    encountered, then dispatch to the corresponding tag; when the end tag is encountered, the\n    grammar will allow any following output, until the next trigger is encountered."
+        }
+      ]
+    }
+  },
+  "api_process_strict_environment_override": null,
+  "effective_default_when_unset": true
+}

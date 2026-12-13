@@ -1,0 +1,19 @@
+name = "dynamic_loading"
+seed = 42
+max_steps = 100
+timeout_seconds = 1800
+
+[model]
+name = "Qwen/Qwen3.8-27B"
+base_url = "http://localhost:8000/v1"
+temperature = 1.0
+top_p = 0.95
+context_window = 32768
+max_output_tokens = 8192
+
+[features]
+dynamic_loading = true
+context_compaction = false
+tool_output_truncation = false
+repository_map = false
+self_verification = false

@@ -1,0 +1,10 @@
+{
+  "name": "reproduce_and_verify",
+  "description": "Reproduce a bug, run targeted regression tests, and report evidence accurately.",
+  "tools": [
+    "bash",
+    "read",
+    "grep"
+  ],
+  "instructions": "Find the existing test runner and reproduce the issue with the narrowest useful command. Run relevant existing tests after the fix, then broaden only when results warrant it. Commands start in /testbed with its environment activated; no network or package installation. Nonzero exit codes and timeouts are evidence to investigate. State which tests passed, failed, or could not run; never equate a final answer with a passing benchmark."
+}
