@@ -183,9 +183,17 @@ class DockerSandbox:
         self.docker("exec", self.name, "mkdir", "-p", "/opt/loola-tools")
         self.docker("cp", str(path) + "/.", self.name + ":/opt/loola-tools", timeout=120)
 
+    def _shell_command(self, command):
+        return (
+            ("set -o pipefail\n" if self.pipefail else "")
+            + "source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed && "
+            + "cd /testbed && "
+            + command
+        )
+
     def invoke_pi(self, name, args, remaining_seconds=None, **limits):
-        if self.pipefail and name == "bash":
-            args = {**args, "command": "set -o pipefail\n" + args["command"]}
+        if name == "bash":
+            args = {**args, "command": self._shell_command(args["command"])}
         duration = max(
             1,
             min(
@@ -235,11 +243,7 @@ class DockerSandbox:
     def _execute_bounded(self, command, remaining_seconds):
         duration = max(1, min(self.config.command_timeout_seconds, int(remaining_seconds)))
         artifact = "/tmp/loola-artifacts/" + uuid4().hex + ".log"
-        shell = (
-            ("set -o pipefail\n" if self.pipefail else "")
-            + "source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed && cd /testbed && "
-            + command
-        )
+        shell = self._shell_command(command)
         # Redirect inside the container: host memory never grows with command output.
         wrapper = (
             "mkdir -p /tmp/loola-artifacts; timeout --signal=TERM --kill-after=5s "
@@ -272,11 +276,7 @@ class DockerSandbox:
 
     def _execute_legacy(self, command, remaining_seconds):
         duration = max(1, min(self.config.command_timeout_seconds, int(remaining_seconds)))
-        shell = (
-            ("set -o pipefail\n" if self.pipefail else "")
-            + "source /opt/miniconda3/etc/profile.d/conda.sh && conda activate testbed && "
-            "cd /testbed && " + command
-        )
+        shell = self._shell_command(command)
         args = [
             *self.config.docker_command,
             "exec",

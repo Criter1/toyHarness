@@ -71,6 +71,9 @@ report = {
         'Whole-harness comparison: output budgets, tools, recovery and serving scheduler differ.',
         'Original selected tasks ran within a32-task run; no isolated16-task baseline wall time exists.',
         'Token usage includes reasoning, child agents and compaction; input/cached tokens separate.',
+        'Final run used pi bash without automatic testbed conda activation; the local repair is not measured.',
+        'Server prefix cache was warm from earlier diagnostic runs; no cold-cache comparison is claimed.',
+        'Goal continuation was implemented after the final run started and is excluded from its results.',
     ],
 }
 lines = [
@@ -95,7 +98,9 @@ for identifier in ids:
     lines.append(f'| {identifier} | {identifier in old_ok} | {identifier in new_ok} | {a["status"]} | {b["status"]} | {a["completion_tokens"]} | {b["completion_tokens"]} |')
 lines += ['', 'Actual server performance and complete machine-readable metrics are in the adjacent JSON report.',
           'Final natural-language answers are operational completion; only the official grader defines resolved.',
-          'Partial patches from limited tasks remain eligible for grading. Empty patches count as unresolved.', '']
+          'Partial patches from limited tasks remain eligible for grading. Empty patches count as unresolved.',
+          '', '## Measurement limits', '',
+          *['- ' + limitation for limitation in report['limitations']], '']
 args.output.parent.mkdir(parents=True, exist_ok=True)
 args.output.write_text('\n'.join(lines))
 args.output.with_suffix('.json').write_text(json.dumps(report,indent=2)+'\n')

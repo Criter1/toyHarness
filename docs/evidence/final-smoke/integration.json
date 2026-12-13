@@ -1,0 +1,31 @@
+{
+  "status": "finished",
+  "seconds": 90.14097676705569,
+  "filesystem_check_passed": true,
+  "compaction_events": [
+    "compaction_snapshot",
+    "compaction_start",
+    "compaction_apply",
+    "compaction_snapshot",
+    "compaction_start"
+  ],
+  "subagent_events": [
+    "subagent_spawn",
+    "subagent_initial_messages",
+    "subagent_tool",
+    "subagent_tool",
+    "subagent_tool",
+    "subagent_tool",
+    "subagent_tool",
+    "subagent_tool",
+    "subagent_complete"
+  ],
+  "budget": {
+    "type": "budget_final",
+    "limit": 24000,
+    "reserve": 2048,
+    "spent": 5154,
+    "pending": 0
+  },
+  "quality_benchmark": false
+}

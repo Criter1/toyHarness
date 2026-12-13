@@ -1,0 +1,17 @@
+{
+  "selected": 32,
+  "completed": 32,
+  "statuses": {
+    "finished": 18,
+    "output_limit": 11,
+    "timeout": 2,
+    "max_steps": 1
+  },
+  "wall_seconds": 2209.167656769976,
+  "concurrency": 16,
+  "prompt_tokens": 43688722,
+  "completion_tokens": 931900,
+  "cached_tokens": 41512000,
+  "note": "Generation status only; quality requires official SWE-bench grading.",
+  "output_tokens_per_wall_second": 421.8330814070178
+}

@@ -1,0 +1,106 @@
+{
+  "run_id": "20261213T114250Z-35521b0c",
+  "status": "generated",
+  "config": {
+    "name": "oscar-fp8-baseline-32",
+    "seed": 42,
+    "max_steps": 100,
+    "timeout_seconds": 1800,
+    "concurrency": 16,
+    "dataset_dir": "data/swe_bench_verified",
+    "runs_dir": "runs",
+    "model": {
+      "name": "Qwen/Qwen3.8-27B-FP8",
+      "base_url": "http://127.0.0.1:18000/v1",
+      "revision": "c3a462cc3d38cf351f3b26cbd763469eeb74ef81",
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "reasoning_effort": "xhigh",
+      "max_output_tokens": 8192,
+      "context_window": 200000,
+      "request_timeout_seconds": 600
+    },
+    "features": {
+      "drop_old_turns": true,
+      "dynamic_loading": false,
+      "context_compaction": false,
+      "tool_output_truncation": false,
+      "repository_map": false,
+      "self_verification": false
+    },
+    "sandbox": {
+      "docker_command": [
+        "sudo",
+        "-n",
+        "docker"
+      ],
+      "cpus": 2,
+      "memory": "4g",
+      "command_timeout_seconds": 120,
+      "max_output_bytes": 2000000
+    }
+  },
+  "dataset": {
+    "repo_id": "princeton-nlp/SWE-bench_Verified",
+    "revision": "c104f840cc67f8b6eec6f759ebc8b2693d585d4a",
+    "split": "test",
+    "rows": 500,
+    "downloaded_at": "2026-12-13T11:20:13.410295+00:00",
+    "sha256": {
+      "data/test-00000-of-00001.parquet": "a45b1fe4e2f0c8390b2b2938ac83e92ed5979000856808f3679c07812e9e6dcd"
+    }
+  },
+  "instance_ids": [
+    "django__django-14672",
+    "sphinx-doc__sphinx-10449",
+    "django__django-11299",
+    "django__django-14493",
+    "django__django-11551",
+    "django__django-12143",
+    "pydata__xarray-6938",
+    "django__django-15916",
+    "django__django-12193",
+    "pytest-dev__pytest-5262",
+    "sphinx-doc__sphinx-8459",
+    "sphinx-doc__sphinx-9281",
+    "django__django-13012",
+    "django__django-16082",
+    "sympy__sympy-20916",
+    "django__django-11749",
+    "scikit-learn__scikit-learn-14629",
+    "django__django-14631",
+    "django__django-15930",
+    "django__django-7530",
+    "sympy__sympy-14248",
+    "pylint-dev__pylint-4551",
+    "pallets__flask-5014",
+    "sphinx-doc__sphinx-7440",
+    "astropy__astropy-14096",
+    "sympy__sympy-17655",
+    "django__django-17084",
+    "django__django-16485",
+    "django__django-16901",
+    "django__django-15957",
+    "django__django-13809",
+    "django__django-14608"
+  ],
+  "note": "Bash-only baseline; experimental feature implementations pending",
+  "source_sha256": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "agent/__init__.py": "e6b82a72c5e0f4143b032e94972f099987b229cf31526a5005ca92022e9cb6ed",
+    "agent/loop.py": "6f487bb9c306484235af3ff89b7a22a0b9ab23c6cd4dcf5c140a904040e9ab4c",
+    "cli.py": "ffa43ad41b1ad27c9d08f99a8e8e14c4b18bc1d5aa1bbbc8c5212a0ec9276ec0",
+    "config.py": "edf6ce0fae7b1a730d8836b796332c5ccabbf19c763163e2b49e046d4e28850e",
+    "evaluation/__init__.py": "0b2a1e0cc4bb28ae7a3123865e6e00102796583e6cf48d888a7e08cb3bf7e796",
+    "evaluation/dataset.py": "8bb32de4a465988256ac5007a6e430eebc8ed583e195719e102e399f9f1f125e",
+    "evaluation/runner.py": "408e3aa96dc304f18c5bd99aa6d32a7e42c07eacbdff4fabf24b9afc3d1adda9",
+    "features/__init__.py": "9e81b54962996f4ba498ef7fb495c8c5fab20da1496b43b073cf90788d0127cf",
+    "features/context.py": "ef5c536ecf2b7e0e8fd15dea605c91023f2d39048b638ae8fe4701b15477f5ff",
+    "models/__init__.py": "bcaa4f469cd72ebadc504536853e904000e565ad8f4393adc100d271c6a0880a",
+    "models/client.py": "f782e65c111ca925dac1cc0e225daa6328e95b9b4d8719a6f304c61116abb6e5",
+    "sandbox/__init__.py": "7a029da856a25bfeb63a0e714c41427b8e69430675e423b0f55a65783298d6a6",
+    "sandbox/docker.py": "550b39decd0a956e7a6b9d0702884577b5190614ddcf0421dd4a2ca8edef5f7f"
+  },
+  "elapsed_seconds": 2209.1742231929675
+}

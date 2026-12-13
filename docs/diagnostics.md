@@ -95,3 +95,40 @@ field/type names; path conflicts emit `tool_normalization_rejected`. These event
 allow measured alias frequency and intervention cost to be separated from genuine
 model actions. The active run remains frozen without this flag; any evaluation of
 compatibility requires a new run/version and explicit configuration.
+
+## Final-run environment limitation and local-only repair
+
+Read-only diagnosis of final run `20261213T131745Z-324900ba` found a systematic
+adapter discrepancy: legacy bash sources conda and activates `testbed`, but the
+frozen pi bash path launches Node directly and did not activate that environment.
+The system prompt claimed activation for every command. Several agents encountered
+missing Python dependencies under plain `python` and then switched to the absolute
+`/opt/miniconda3/envs/testbed/bin/python` path. At one observation, 38 tool failures
+had Python dependency/import text; this is **not** a causal count of failures due
+to the adapter bug. Some were expected image/test-runner differences, including
+`pytest` absent from a Django image where `tests/runtests.py` is appropriate.
+
+Consequently the baseline and this frozen final run did not have identical effective
+shell environments. Quality/performance differences cannot be attributed solely to
+compaction, dynamic loading or other intended features. The run is retained as
+observed, without changes or restart.
+
+A local-only repair shares one shell-prefix builder between legacy, bounded and pi
+bash: source conda, activate testbed, change to `/testbed`, then execute the command;
+`pipefail` remains separately controlled. The regression checks pi JSON transport
+uses that same prefix, leaves input arguments unchanged, and activates conda even
+when pipefail is off. The earlier Docker smoke tested pi write/read, not Python
+interpreter activation; its label should not be read as proof of this specific
+property. A real-container interpreter comparison remains separate validation.
+
+
+## Interpreting pipeline counters
+
+`test_pipelines_without_inline_pipefail` counts raw model commands without an explicit
+`set -o pipefail`. The separate `actual_harness_pipefail` field reports the run's
+recorded adapter flag. When that flag is true, the adapter supplies pipefail even
+when the inline counter increases; that counter is not evidence of missing protection.
+A missing historical flag is reported as unknown (`null`), not guessed.
+`zero_exit_with_failure_text` is only a text-pattern inspection signal: copied source,
+intentional demonstrations and pre-existing test failures can match. It is not an
+official test-failure or solved-rate measurement.

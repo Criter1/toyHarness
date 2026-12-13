@@ -69,7 +69,7 @@ def analyze_task(folder):
         "child_patches_collected": 0,
         "child_patch_apply_attempts": 0,
         "child_patch_apply_successes": 0,
-        "test_pipelines_without_pipefail": 0,
+        "test_pipelines_without_inline_pipefail": 0,
         "zero_exit_with_failure_text": 0,
         "maximum_request_output_tokens": 0,
         "maximum_request_input_tokens": 0,
@@ -201,7 +201,7 @@ def analyze_task(folder):
                     and "pipefail" not in canonical
                     and any(term in canonical for term in ("pytest", "runtests.py", "bin/test"))
                 ):
-                    report["test_pipelines_without_pipefail"] += 1
+                    report["test_pipelines_without_inline_pipefail"] += 1
                 visible = info.get("output", "") or "\n".join(
                     block.get("text", "")
                     for block in info.get("content", [])
@@ -245,6 +245,9 @@ def analyze_task(folder):
 
 
 def analyze(directory, subset=None):
+    manifest_path = directory / "manifest.json"
+    manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
+    harness_pipefail = manifest.get("config", {}).get("features", {}).get("pipefail")
     tasks = [
         analyze_task(folder)
         for folder in sorted((directory / "tasks").iterdir())
@@ -265,12 +268,15 @@ def analyze(directory, subset=None):
         totals["cached_tokens"] = None
     return {
         "run": directory.name,
+        "actual_harness_pipefail": harness_pipefail,
         "tasks_seen": len(tasks),
         "statuses": dict(Counter(task["status"] for task in tasks)),
         "totals": dict(totals),
         "counts": {key: dict(value) for key, value in grouped.items()},
         "tasks": tasks,
         "limitations": [
+            "The inline-pipefail counter inspects raw model commands; actual_harness_pipefail reports the adapter setting, which may prepend pipefail.",
+            "zero_exit_with_failure_text is a heuristic: source snippets, intentionally failing demonstrations or pre-existing failures can match.",
             "Generation/operational diagnostics only: no reference patches, test patches or grader hints are read.",
             "Discovery output includes the whole model turn (reasoning included), not an exact marginal token attribution.",
             "Repeated identical calls may be intentional verification; failed repeats are candidates for inspection.",
