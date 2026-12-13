@@ -77,3 +77,11 @@ The runner has a hard limit of 16 simultaneous benchmark tasks; serving sequence
 prepares a new experiment with bounded goal continuation. It shares the original task budget and
 deadline, persists objective/evidence in checkpoints, and detects premature planning-only finals.
 This later feature is not enabled in the frozen final benchmark and has no measured quality claim.
+
+## Privacy of published evidence
+
+Personal filesystem paths, infrastructure addresses, and commit email addresses
+were anonymized before submission. `192.0.2.10` and `/home/benchmark` are example
+values; configure your own host and runtime paths. Benchmark measurements were
+not changed. Historical artifact hashes describe the original experiment files,
+not the anonymized copies published here.
