@@ -144,6 +144,9 @@ New startup measurements:
 
 - KV memory: **29.82 GiB per GPU**, down from32.01 GiB.
 - Logical KV capacity: **3,284,285 tokens**, down6.81% from3,524,285.
+- `cache_config_info.num_gpu_blocks`: **2,299**, down from2,467; attention block
+  size1,600 and Mamba block size16. These hybrid cache blocks should not be
+  converted to logical capacity by multiplying the attention block size alone.
 - Reported full-context concurrency: **16.42×200,000 tokens**.
 - CUDA graph capture: **1.68 GiB**, 15 seconds; graph capture sizes extend to512.
 - GPU snapshot before probes:43,227 MiB used and2,242 MiB free per card.

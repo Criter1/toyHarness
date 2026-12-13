@@ -43,7 +43,7 @@ def unparsed_tool_markup(content):
     if not re.match(r"<(?:tool_call(?:>|\s)|function=)", text):
         return False
     closing = list(re.finditer(r"</(?:tool_call|function)>", text))
-    return not (closing and text[closing[-1].end():].strip())
+    return not (closing and text[closing[-1].end() :].strip())
 
 
 def run_loop(task, config, client, sandbox, emit, *, checkpoint_path=None):
@@ -79,6 +79,11 @@ def run_loop(task, config, client, sandbox, emit, *, checkpoint_path=None):
     finalizing = False
     checkpoints = None
     compactor = None
+    goal = None
+    if config.features.goal_mode:
+        from loola_agent.agent.goal import GoalGate, validation_evidence
+
+        goal = GoalGate(task.problem_statement, config.goal)
 
     final_recorded = False
     wall_reserve = (
@@ -212,6 +217,7 @@ def run_loop(task, config, client, sandbox, emit, *, checkpoint_path=None):
             "recoveries": recoveries,
             "finalizing": finalizing,
             "subagents": subagent_manager.checkpoint() if subagent_manager else None,
+            "goal": goal.checkpoint() if goal else None,
         }
 
     if config.features.checkpointing:
@@ -241,6 +247,8 @@ def run_loop(task, config, client, sandbox, emit, *, checkpoint_path=None):
                 subagent_manager.deadline = deadline
                 if restored.get("subagents"):
                     subagent_manager.restore(restored["subagents"])
+            if goal and restored.get("goal"):
+                goal.restore(restored["goal"])
             emit({"type": "runtime_restored", "turn": turn})
     emit({"type": "initial_messages", "messages": messages})
 
@@ -283,6 +291,42 @@ def run_loop(task, config, client, sandbox, emit, *, checkpoint_path=None):
                             result = operation()
                     result = feedback(result, config.features.structured_errors)
                     receipts[identifier] = result
+                if goal:
+                    try:
+                        observed_name = call["function"]["name"]
+                        observed_args = json.loads(call["function"]["arguments"])
+                        if config.features.tool_compatibility:
+                            observed_name, observed_args, _, conflict = registry._normalize_wire(
+                                observed_name, observed_args
+                            )
+                            if conflict:
+                                observed_name = None
+                        if observed_name == "invoke_tool" and isinstance(observed_args, dict):
+                            decoded, invalid = registry._invoke_arguments(observed_args)
+                            observed_name, observed_args = (
+                                observed_args.get("name"),
+                                decoded if not invalid else {},
+                            )
+                    except (ValueError, TypeError, KeyError):
+                        pass  # Invalid tool envelopes are not goal evidence.
+                    else:
+                        validated_patch = (
+                            sandbox.patch()
+                            if validation_evidence(
+                                observed_name,
+                                observed_args,
+                                result,
+                                pipefail=config.features.pipefail,
+                            )
+                            else None
+                        )
+                        goal.observe(
+                            identifier,
+                            observed_name,
+                            observed_args,
+                            result,
+                            validated_patch=validated_patch,
+                        )
                 emit({"type": "tool", "turn": turn, "tool_call_id": identifier, "result": result})
                 messages.append(
                     {
@@ -364,7 +408,28 @@ def run_loop(task, config, client, sandbox, emit, *, checkpoint_path=None):
                 if unparsed_tool_markup(content):
                     reason = "unparsed_tool_markup"
                 else:
-                    return finish("finished", content)
+                    if goal:
+                        decision = goal.assess(
+                            content, sandbox.patch(), allow_continue=not finalizing
+                        )
+                        emit(
+                            {
+                                "type": "goal_decision",
+                                **{
+                                    key: value for key, value in decision.items() if key != "prompt"
+                                },
+                                "continuations": goal.state["continuations"],
+                                "no_progress": goal.state["no_progress"],
+                            }
+                        )
+                        if decision["decision"] == "continue":
+                            messages.append({"role": "user", "content": decision["prompt"]})
+                            if checkpoints:
+                                checkpoints.persist(runtime())
+                            continue
+                        if decision["decision"] == "stop":
+                            return finish("goal_incomplete", content)
+                    return finish("goal_incomplete" if goal and finalizing else "finished", content)
             if calls and reason not in ("tool_calls", "stop", "length"):
                 return finish("protocol_error")
             if calls:

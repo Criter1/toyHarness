@@ -14,4 +14,6 @@ The comparison measures the whole updated harness. It cannot isolate feature cau
 recovery, budgets and server scheduler capacity differ from the frozen baseline. Memory probes
 use identical saved contexts and factual checks against FIFO. Checkpoint guarantees use deliberate
 side effects/failures, not a separate SWE-bench run. Discovery overhead is measured from traces.
-Only4–6 failure-directed tasks may be rerun after fixes if sufficient deadline remains.
+Latest user instruction prohibits further restarts. Final run20261213T131745Z-324900ba remains
+frozen; later `/goal` code is tested locally and excluded from its measured behavior. No targeted
+task reruns are planned. Memory probes begin only after generation and its server counters are saved.

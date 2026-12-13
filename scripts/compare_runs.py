@@ -4,6 +4,8 @@ import json
 import statistics
 from pathlib import Path
 
+from loola_agent.agent.loop import unparsed_tool_markup
+
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--baseline', type=Path, required=True)
 parser.add_argument('--candidate', type=Path, required=True)
@@ -25,9 +27,25 @@ def read_run(path):
     if set(summary['quality'].get('unexplained_missing_reports', [])) & set(ids):
         raise SystemExit(f'Unexplained missing grader reports: {path}')
     resolved = set(summary['quality']['resolved_ids']) & set(ids)
+    false_finals = set()
+    for identifier in ids:
+        row = rows[identifier]
+        if row['status'] != 'finished':
+            continue
+        answer = row.get('final_answer')
+        if answer is None:
+            trajectory = path / 'tasks' / identifier / row['attempt'] / 'trajectory.jsonl'
+            events = [json.loads(line) for line in trajectory.read_text().splitlines()]
+            replies = [e.get('message') or {} for e in events if e['type'] == 'model']
+            answer = (replies[-1].get('content') or '') if replies else ''
+        if unparsed_tool_markup(answer):
+            false_finals.add(identifier)
+    summary['diagnostic_false_final_ids'] = sorted(false_finals)
     metrics = {
         'resolved': len(resolved), 'selected': len(ids),
-        'normal_final_answers': sum(rows[i]['status'] == 'finished' for i in ids),
+        'non_markup_final_answers': sum(rows[i]['status'] == 'finished' and i not in false_finals for i in ids),
+        'false_markup_final_answers': len(false_finals),
+        'no_action_finishes': sum(rows[i]['status'] == 'finished' and rows[i]['tool_calls'] == 0 for i in ids),
         'empty_patches': sum(rows[i]['patch_bytes'] == 0 for i in ids),
         'completion_tokens': sum(rows[i]['completion_tokens'] for i in ids),
         'prompt_tokens': sum(rows[i]['prompt_tokens'] for i in ids),
@@ -45,6 +63,7 @@ performance = json.loads((args.candidate / 'performance.json').read_text())
 report = {
     'baseline_run': old['run_id'], 'candidate_run': new['run_id'], 'selection': selection,
     'baseline_selected_metrics': old_metrics, 'candidate_metrics': new_metrics,
+    'candidate_false_final_ids': new['diagnostic_false_final_ids'],
     'rescued_ids': sorted(new_ok-old_ok), 'regressed_ids': sorted(old_ok-new_ok),
     'candidate_timing': new_time, 'candidate_performance': performance,
     'limitations': [
@@ -67,7 +86,8 @@ for key in old_metrics:
 lines += ['', f'Candidate generation: {new_time["generation_seconds"]:.2f}s; grading: {new_time["grading_seconds"]:.2f}s; total: {new_time["total_seconds"]:.2f}s.',
           'The original16 ran inside a32-task batch, so its subset has no separately measured wall time.',
           f'Rescued: `{json.dumps(report["rescued_ids"])}`.',
-          f'Regressed: `{json.dumps(report["regressed_ids"])}`.', '',
+          f'Regressed: `{json.dumps(report["regressed_ids"])}`.',
+          f'Markup-only false finals (excluded from non_markup_final_answers): `{json.dumps(report["candidate_false_final_ids"])}`.', '',
           '| Instance | Old resolved | New resolved | Old status | New status | Old output | New output |',
           '| --- | --- | --- | --- | --- | ---: | ---: |']
 for identifier in ids:

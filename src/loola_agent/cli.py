@@ -14,12 +14,23 @@ from loola_agent.evaluation.dataset import load_tasks
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["config", "prepare", "images", "run"])
+    parser.add_argument("command", choices=["config", "prepare", "/goal", "images", "run"])
     parser.add_argument("--config", type=Path, default=Path("configs/baseline.toml"))
     parser.add_argument("--limit", type=int, default=None)
-    parser.add_argument("--instance-ids-file", type=Path, help="Fixed selection JSON list or manifest with instance_ids")
+    parser.add_argument(
+        "--goal",
+        action="store_true",
+        help="Prepare a new experiment with bounded persistent goal continuation",
+    )
+    parser.add_argument(
+        "--instance-ids-file",
+        type=Path,
+        help="Fixed selection JSON list or manifest with instance_ids",
+    )
     parser.add_argument("--run-dir", type=Path)
     args = parser.parse_args()
+    if args.goal and args.command != "prepare":
+        parser.error("--goal is only valid with prepare; use /goal as a preparation alias")
     if args.command in {"images", "run"}:
         if args.run_dir is None:
             parser.error("--run-dir is required for images/run")
@@ -28,6 +39,10 @@ def main() -> None:
         (pull_images if args.command == "images" else run)(args.run_dir)
         return
     config = ExperimentConfig.load(args.config)
+    if args.command == "/goal" or args.goal:
+        config = config.model_copy(
+            update={"features": config.features.model_copy(update={"goal_mode": True})}
+        )
     if args.command == "config":
         print(config.model_dump_json(indent=2))
         return
@@ -40,7 +55,11 @@ def main() -> None:
             parser.error("Use --instance-ids-file or --limit, not both")
         selection = json.loads(args.instance_ids_file.read_text())
         identifiers = selection.get("instance_ids") if isinstance(selection, dict) else selection
-        if not isinstance(identifiers, list) or not identifiers or any(not isinstance(x, str) for x in identifiers):
+        if (
+            not isinstance(identifiers, list)
+            or not identifiers
+            or any(not isinstance(x, str) for x in identifiers)
+        ):
             parser.error("Selection must contain a nonempty list of instance IDs")
         by_id = {task.instance_id: task for task in tasks}
         if len(set(identifiers)) != len(identifiers) or set(identifiers) - by_id.keys():

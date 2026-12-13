@@ -40,7 +40,7 @@ summary.update(
         "median_task_seconds": statistics.median(r["seconds"] for r in rows) if rows else None,
         "model_calls": sum(r["model_calls"] for r in rows),
         "tool_errors": sum(r["tool_errors"] for r in rows),
-        "note": "32-task exploratory baseline; not a full SWE-bench Verified score. "
+        "note": f"{len(m['instance_ids'])}-task exploratory run; not a full SWE-bench Verified score. "
         "Empty patches are unresolved and normally have no per-instance test report; unexplained missing reports remain separate.",
     }
 )

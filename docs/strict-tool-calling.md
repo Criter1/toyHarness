@@ -21,11 +21,11 @@ sampling. Raw responses are in evidence/strict-probe-20261213.
 features.strict_tool_calls enables strict=true on the immutable wire schemas and closes objects
 with explicitly declared properties, including nested edit entries. Optional fields remain
 optional. The first strict run kept invoke_tool.arguments as an open object. Live traces exposed malformed
-nested arguments in that XML format. A locally prepared correction uses arguments_json:string,
+nested arguments in that XML format. The final experiment uses arguments_json:string,
 then parses and validates the decoded object against the loaded schema. Stable enums constrain
 load_tool/invoke_tool names to the fixed catalog; loading still does not rewrite wire schemas.
-Semantic payload and loaded-state checks remain harness responsibilities. The correction has
-not been deployed into the running experiment.
+Semantic payload and loaded-state checks remain harness responsibilities. The correction was
+deployed before final run20261213T131745Z-324900ba, after the user authorized one restart.
 
 The core run20261213T124953Z-4043f1ae was stopped and preserved as a diagnostic. These diagnostic
 requests overlapped its server counters; they are not attributed to its task usage. The new
@@ -38,4 +38,7 @@ Further live observation: malformed XML tool intent can enter the free-text answ
 arrive as finish_reason=stop with no parsed calls. Therefore strict mode does not make every
 possible textual tool-like output valid. A prepared main/child guard treats markup-only answers
 as protocol errors with bounded repair, never executes raw XML, and leaves ordinary prose intact.
-The user explicitly asked to keep the current run unchanged while collecting further failures.
+This guard is enabled in the final experiment. The exact auto-mode structural trigger is
+`<tool_call>\n<function=`; text that misses this trigger can still take the unconstrained prose branch.
+The final experiment remains frozen. The later `/goal` continuation feature is local only and
+is not part of its measured behavior; the user explicitly prohibited further restarts.

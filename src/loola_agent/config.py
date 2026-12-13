@@ -28,6 +28,7 @@ class FeatureFlags(StrictModel):
     checkpointing: bool = False
     token_budget: bool = False
     subagents: bool = False
+    goal_mode: bool = False
 
 
 class BudgetConfig(StrictModel):
@@ -55,6 +56,12 @@ class ToolConfig(StrictModel):
 
 class SubagentConfig(StrictModel):
     max_agents: int = Field(default=2, ge=1, le=2)
+
+
+class GoalConfig(StrictModel):
+    mode: Literal["coding", "inspection"] = "coding"
+    max_continuations: int = Field(default=3, ge=1, le=10)
+    no_progress_limit: int = Field(default=2, ge=1, le=10)
 
 
 class ModelConfig(StrictModel):
@@ -93,6 +100,7 @@ class ExperimentConfig(StrictModel):
     compaction: CompactionConfig = Field(default_factory=CompactionConfig)
     tools: ToolConfig = Field(default_factory=ToolConfig)
     subagents: SubagentConfig = Field(default_factory=SubagentConfig)
+    goal: GoalConfig = Field(default_factory=GoalConfig)
 
     @classmethod
     def load(cls, path: Path) -> "ExperimentConfig":

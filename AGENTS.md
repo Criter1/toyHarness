@@ -13,7 +13,9 @@
 - Record public user instructions, changes, checks and limitations in docs/session-log.md.
   This is a human-readable session log, not private chain-of-thought.
 - Read docs/design.md before implementing the harness. Tests should target behavioral contracts.
-- Do not push or publish until the user moves this scaffold to the submission stage.
+- User authorized public GitHub publication on 2026-12-13 at Criter1/AStest.
+- GitHub authentication uses the local GitHub CLI credential helper and OS keyring.
+  Use normal `git add`, `git commit`, and `git push`; never print or embed tokens.
 
 - Serving may schedule 256 sequences after the baseline; runner concurrency stays 16 tasks.
 - Harness children are limited to two per main agent, with isolated snapshots and shared output budget.

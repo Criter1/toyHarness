@@ -19,6 +19,16 @@
       "run": "/home/benchmark/loola-agent-next/runs/20261213T130215Z-d83873b0",
       "unit": "loola-full16-strict-20261213",
       "note": "Parent reports clean before-metrics snapshot and no further direct probes."
+    },
+    {
+      "approximate_start_utc": "2026-12-13T13:17:00Z",
+      "activity": "Parent v2 meta arguments_json + edit probes; prior strict run stopped",
+      "caveat": "Global counters include probes around this boundary."
+    },
+    {
+      "announced_start_utc": "2026-12-13T13:18:00Z",
+      "run": "/home/benchmark/loola-agent-next/runs/20261213T131745Z-324900ba",
+      "note": "Parent reports final run before/after counters exclude preceding probes; warm prefix cache retained. No further watcher inference."
     }
   ],
   "caveats": [

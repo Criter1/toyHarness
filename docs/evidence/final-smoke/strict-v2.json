@@ -1,0 +1,128 @@
+[
+  {
+    "case": "meta",
+    "http_status": 200,
+    "seconds": 0.9302258491516113,
+    "response": {
+      "id": "chatcmpl-9c51ef77b676bbea",
+      "object": "chat.completion",
+      "created": 1797167845,
+      "model": "Qwen/Qwen3.8-27B-FP8",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": null,
+            "refusal": null,
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": [
+              {
+                "id": "chatcmpl-tool-b44f96a2fd302681",
+                "type": "function",
+                "function": {
+                  "name": "invoke_tool",
+                  "arguments": "{\"name\": \"grep\", \"arguments_json\": \"{\\\"pattern\\\": \\\"TODO\\\", \\\"path\\\": \\\"/testbed\\\"}\"}"
+                }
+              }
+            ],
+            "reasoning": null
+          },
+          "logprobs": null,
+          "finish_reason": "tool_calls",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.25.1-tp4-d4a6ef9e",
+      "usage": {
+        "prompt_tokens": 1677,
+        "total_tokens": 1728,
+        "completion_tokens": 51,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "multimodal_tokens": null
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "metrics": {
+        "time_to_first_token_ms": 310.1747948676348,
+        "generation_time_ms": 481.67901020497084,
+        "queue_time_ms": 86.54413092881441,
+        "mean_itl_ms": 9.633580204099417,
+        "tokens_per_second": 64.4058280370627
+      }
+    },
+    "validation_errors": []
+  },
+  {
+    "case": "edit",
+    "http_status": 200,
+    "seconds": 0.8507406711578369,
+    "response": {
+      "id": "chatcmpl-808d22791084b057",
+      "object": "chat.completion",
+      "created": 1797167846,
+      "model": "Qwen/Qwen3.8-27B-FP8",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": null,
+            "refusal": null,
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": [
+              {
+                "id": "chatcmpl-tool-88fc64b38f38d79d",
+                "type": "function",
+                "function": {
+                  "name": "edit",
+                  "arguments": "{\"path\": \"/testbed/probe.txt\", \"edits\": [{\"oldText\": \"before\", \"newText\": \"after\"}]}"
+                }
+              }
+            ],
+            "reasoning": null
+          },
+          "logprobs": null,
+          "finish_reason": "tool_calls",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.25.1-tp4-d4a6ef9e",
+      "usage": {
+        "prompt_tokens": 1673,
+        "total_tokens": 1730,
+        "completion_tokens": 57,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "multimodal_tokens": null
+        }
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null,
+      "metrics": {
+        "time_to_first_token_ms": 306.7686818540096,
+        "generation_time_ms": 501.1549508199096,
+        "queue_time_ms": 0.016761012375354767,
+        "mean_itl_ms": 8.949195550355528,
+        "tokens_per_second": 70.55122253492169
+      }
+    },
+    "validation_errors": []
+  }
+]

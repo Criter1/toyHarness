@@ -1,0 +1,119 @@
+{
+  "source": "deploy/oscar/results/seq256/full16-watch.jsonl",
+  "caveats": [
+    "60-second sampling can miss brief peaks.",
+    "Counter deltas cover each sampled interval, not the full run.",
+    "Warm prefix cache persists across restarts of the harness.",
+    "Use the parent run before/after metrics for exact performance attribution."
+  ],
+  "stages": {
+    "core_before_strict_probes": {
+      "first_sample": "2026-12-13T12:51:28.576294+00:00",
+      "last_sample": "2026-12-13T12:59:29.538167+00:00",
+      "samples": 9,
+      "monitor_errors": [],
+      "peak_kv_cache_usage_fraction": 0.18711923411662312,
+      "peak_running_requests": 14.0,
+      "peak_waiting_requests": 0.0,
+      "gpu_memory_per_device": {
+        "0": {
+          "max_used_mib": 43631,
+          "min_free_mib": 1838
+        },
+        "1": {
+          "max_used_mib": 43631,
+          "min_free_mib": 1838
+        },
+        "2": {
+          "max_used_mib": 43631,
+          "min_free_mib": 1838
+        },
+        "3": {
+          "max_used_mib": 43631,
+          "min_free_mib": 1838
+        }
+      },
+      "counter_deltas": {
+        "num_preemptions_total": 0.0,
+        "prefix_cache_hits_total": 5553600.0,
+        "prefix_cache_queries_total": 6243107.0,
+        "spec_decode_num_draft_tokens_total": 231837.0,
+        "spec_decode_num_accepted_tokens_total": 156256.0
+      },
+      "prefix_hit_ratio_observed_interval": 0.8895570747065523,
+      "mtp_acceptance_observed_interval": 0.673990778003511
+    },
+    "strict_before_v2_probes": {
+      "first_sample": "2026-12-13T13:03:30.080866+00:00",
+      "last_sample": "2026-12-13T13:16:31.724668+00:00",
+      "samples": 14,
+      "monitor_errors": [],
+      "peak_kv_cache_usage_fraction": 0.2262837249782419,
+      "peak_running_requests": 14.0,
+      "peak_waiting_requests": 0.0,
+      "gpu_memory_per_device": {
+        "0": {
+          "max_used_mib": 43631,
+          "min_free_mib": 1838
+        },
+        "1": {
+          "max_used_mib": 43631,
+          "min_free_mib": 1838
+        },
+        "2": {
+          "max_used_mib": 43631,
+          "min_free_mib": 1838
+        },
+        "3": {
+          "max_used_mib": 43631,
+          "min_free_mib": 1838
+        }
+      },
+      "counter_deltas": {
+        "num_preemptions_total": 0.0,
+        "prefix_cache_hits_total": 7368000.0,
+        "prefix_cache_queries_total": 8108133.0,
+        "spec_decode_num_draft_tokens_total": 312540.0,
+        "spec_decode_num_accepted_tokens_total": 210949.0
+      },
+      "prefix_hit_ratio_observed_interval": 0.9087172102381645,
+      "mtp_acceptance_observed_interval": 0.6749504063479874
+    },
+    "final_v2": {
+      "first_sample": "2026-12-13T13:18:31.988798+00:00",
+      "last_sample": "2026-12-13T13:32:08.659538+00:00",
+      "samples": 14,
+      "monitor_errors": [],
+      "peak_kv_cache_usage_fraction": 0.21322889469103568,
+      "peak_running_requests": 14.0,
+      "peak_waiting_requests": 0.0,
+      "gpu_memory_per_device": {
+        "0": {
+          "max_used_mib": 43631,
+          "min_free_mib": 1838
+        },
+        "1": {
+          "max_used_mib": 43631,
+          "min_free_mib": 1838
+        },
+        "2": {
+          "max_used_mib": 43631,
+          "min_free_mib": 1838
+        },
+        "3": {
+          "max_used_mib": 43631,
+          "min_free_mib": 1838
+        }
+      },
+      "counter_deltas": {
+        "num_preemptions_total": 0.0,
+        "prefix_cache_hits_total": 8152000.0,
+        "prefix_cache_queries_total": 9048341.0,
+        "spec_decode_num_draft_tokens_total": 312388.0,
+        "spec_decode_num_accepted_tokens_total": 203550.0
+      },
+      "prefix_hit_ratio_observed_interval": 0.9009386361544066,
+      "mtp_acceptance_observed_interval": 0.6515935311215539
+    }
+  }
+}

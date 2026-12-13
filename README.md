@@ -21,7 +21,7 @@ Only issue/repository metadata is exposed to the agent; full grading records sta
 configs/                 baseline, Oscar profile, paired feature variants
 src/loola_agent/
   config.py              validated settings and explicit flags
-  cli.py                 config / prepare / images / run
+  cli.py                 config / prepare / /goal / images / run
   agent/                 main/child loops, shared output budget, trajectories
   models/                model requests, usage, retries, exact token counting
   sandbox/               isolated Docker command executor
@@ -63,4 +63,10 @@ profiles use `/home/benchmark/loola-pi-tools-runtime`; change that explicit runt
 The runner has a hard limit of 16 simultaneous benchmark tasks; serving sequence capacity is separate.
 
 [Compaction](docs/compaction.md) · [Tools and skills](docs/tools-and-skills.md) ·
-[Pi provenance](docs/pi-tools.md) · [Recovery](docs/resilience.md) · [Subagents](docs/subagents.md)
+[Pi provenance](docs/pi-tools.md) · [Recovery](docs/resilience.md) · [Subagents](docs/subagents.md) ·
+[Persistent goals](docs/goal-mode.md)
+
+`loola /goal --config configs/measured/combined.toml --instance-ids-file configs/subset16.json`
+prepares a new experiment with bounded goal continuation. It shares the original task budget and
+deadline, persists objective/evidence in checkpoints, and detects premature planning-only finals.
+This later feature is not enabled in the frozen final benchmark and has no measured quality claim.
