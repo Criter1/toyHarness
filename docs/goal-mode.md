@@ -19,9 +19,10 @@ evidence. In `goal.mode="coding"` (default), it requires an actual nonempty repo
 patch and a successful test receipt associated with the same patch fingerprint. A
 successful `ls`, a self-reported edit, or prose saying “all tests pass” does not count.
 A successful recognized test launcher must produce positive test-run output without
-failure markers. Test output piped to another command, or followed by `echo`/`true`,
-is conservatively not accepted as validation evidence; rerun the actual test command
-directly. Custom test launchers or unusual output can be false negatives.
+failure markers. A recognized test pipeline through head/tail/grep/sed/cat is accepted
+only when the actual harness pipefail flag is enabled; a trailing echo/true or disabled
+pipefail is rejected. Python module/script launchers and explicit environment-variable
+prefixes are supported. Custom test launchers or unusual output can be false negatives.
 
 `goal.mode="inspection"` explicitly permits completion after observed successful
 inspection actions without requiring a patch/test run. The mode is configured rather

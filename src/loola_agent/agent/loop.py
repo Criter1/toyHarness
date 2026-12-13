@@ -429,7 +429,7 @@ def run_loop(task, config, client, sandbox, emit, *, checkpoint_path=None):
                             continue
                         if decision["decision"] == "stop":
                             return finish("goal_incomplete", content)
-                    return finish("goal_incomplete" if goal and finalizing else "finished", content)
+                    return finish("finished", content)
             if calls and reason not in ("tool_calls", "stop", "length"):
                 return finish("protocol_error")
             if calls:
